@@ -36,7 +36,7 @@
     }
 
     .container {
-      max-width: 1650px;
+      max-width: 1800px;
       margin: 24px auto;
       padding: 16px;
     }
@@ -126,7 +126,7 @@
 
     .summary {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 14px;
       margin-top: 16px;
     }
@@ -176,13 +176,13 @@
     th {
       background: #0c1510;
       color: var(--accent2);
-      font-size: 14px;
+      font-size: 13px;
       white-space: nowrap;
     }
 
     td {
       background: #101a15;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .summary-box {
@@ -200,7 +200,7 @@
     }
 
     .summary-value {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: bold;
       color: #ffffff;
       word-break: break-word;
@@ -404,9 +404,10 @@
       align-items: center;
     }
 
-    .bonus-input {
-      width: 90px;
+    .small-input {
+      width: 84px;
       margin: 0 auto;
+      text-align: center;
     }
 
     @media print {
@@ -438,7 +439,7 @@
       }
     }
 
-    @media (max-width: 1300px) {
+    @media (max-width: 1450px) {
       .summary {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -502,11 +503,11 @@
           </div>
           <div>
             <label for="bonusThreshold">ボーナス発生ライン</label>
-            <input type="number" id="bonusThreshold" value="2000" min="0" />
+            <input type="number" id="bonusThreshold" value="2000" min="1" />
           </div>
           <div>
             <label for="jointThreshold">joint判定ライン</label>
-            <input type="number" id="jointThreshold" value="2000" min="0" />
+            <input type="number" id="jointThreshold" value="2000" min="1" />
           </div>
         </div>
 
@@ -517,9 +518,9 @@
           </div>
           <div>
             <div class="muted" style="margin-top:28px;">
-              ボーナス対象、joint対象、ボーナス個数は素材ごとに個別で設定できます。
+              ボーナス対象、joint対象、ボーナス個数、joint個数は素材ごとに個別設定です。
               <br>
-              どれかのjoint対象素材がラインを超えたら、joint判定は「対象」になります。
+              例: 2000で30個、4000で60個のように倍数計算されます。
             </div>
           </div>
         </div>
@@ -537,8 +538,10 @@
               <th>ボーナス対象</th>
               <th>joint対象</th>
               <th>ボーナス個数</th>
+              <th>joint個数</th>
               <th>小計</th>
               <th>ボーナス</th>
+              <th>joint</th>
             </tr>
           </thead>
           <tbody id="materials-body"></tbody>
@@ -552,6 +555,10 @@
           <div class="summary-box">
             <div class="summary-title">今回のボーナス</div>
             <div class="summary-value"><span id="bonusTotal">0</span> 個</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-title">今回のjoint</div>
+            <div class="summary-value"><span id="jointTotal">0</span> 個</div>
           </div>
           <div class="summary-box">
             <div class="summary-title">今回の合計</div>
@@ -644,22 +651,22 @@
 
   <script>
     const materials = [
-      { key: "iron", name: "鉄", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30 },
-      { key: "aluminum", name: "アルミ", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30 },
-      { key: "cloth", name: "布", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30 },
-      { key: "scrap", name: "金属くず", price: 4000, stopped: false, bonusEnabled: true, jointEnabled: true, bonusAmount: 30 },
-      { key: "glass", name: "ガラス", price: 4000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30 },
-      { key: "copper", name: "銅", price: 4000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30 },
-      { key: "steel", name: "鋼鉄", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30 },
-      { key: "plastic", name: "プラスチック", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30 },
-      { key: "rubber", name: "ゴム", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30 }
+      { key: "iron", name: "鉄", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 },
+      { key: "aluminum", name: "アルミ", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 },
+      { key: "cloth", name: "布", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 },
+      { key: "scrap", name: "金属くず", price: 4000, stopped: false, bonusEnabled: true, jointEnabled: true, bonusAmount: 30, jointAmount: 30 },
+      { key: "glass", name: "ガラス", price: 4000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 },
+      { key: "copper", name: "銅", price: 4000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 },
+      { key: "steel", name: "鋼鉄", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 },
+      { key: "plastic", name: "プラスチック", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 },
+      { key: "rubber", name: "ゴム", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 }
     ];
 
-    const HISTORY_KEY = "naniwa_motor_complete_history_v4";
-    const SETTINGS_KEY = "naniwa_motor_settings_v4";
+    const HISTORY_KEY = "naniwa_motor_complete_history_v5";
+    const SETTINGS_KEY = "naniwa_motor_settings_v5";
     const PASSCODE_KEY = "naniwa_motor_passcode_v1";
-    const RANKING_KEY = "naniwa_motor_ranking_v1";
-    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v1";
+    const RANKING_KEY = "naniwa_motor_ranking_v2";
+    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v2";
 
     function formatNumber(num) {
       return Number(num || 0).toLocaleString("ja-JP");
@@ -708,6 +715,7 @@
         bonusTarget: {},
         jointTarget: {},
         bonusAmount: {},
+        jointAmount: {},
         prices: {}
       };
 
@@ -716,6 +724,7 @@
         settings.bonusTarget[material.key] = document.getElementById(`${material.key}_bonus_enabled`)?.checked ?? material.bonusEnabled;
         settings.jointTarget[material.key] = document.getElementById(`${material.key}_joint_enabled`)?.checked ?? material.jointEnabled;
         settings.bonusAmount[material.key] = Number(document.getElementById(`${material.key}_bonus_amount`)?.value ?? material.bonusAmount) || material.bonusAmount;
+        settings.jointAmount[material.key] = Number(document.getElementById(`${material.key}_joint_amount`)?.value ?? material.jointAmount) || material.jointAmount;
         settings.prices[material.key] = Number(document.getElementById(`${material.key}_price`)?.value ?? material.price) || material.price;
       });
 
@@ -741,6 +750,9 @@
           }
           if (settings.bonusAmount && settings.bonusAmount[m.key] !== undefined) {
             m.bonusAmount = Number(settings.bonusAmount[m.key]) || m.bonusAmount;
+          }
+          if (settings.jointAmount && settings.jointAmount[m.key] !== undefined) {
+            m.jointAmount = Number(settings.jointAmount[m.key]) || m.jointAmount;
           }
           if (settings.prices && settings.prices[m.key] !== undefined) {
             m.price = Number(settings.prices[m.key]) || m.price;
@@ -801,9 +813,11 @@
           </td>
           <td><div class="cell-check"><input type="checkbox" id="${material.key}_bonus_enabled" ${material.bonusEnabled ? "checked" : ""} onchange="onSettingsChange()" /></div></td>
           <td><div class="cell-check"><input type="checkbox" id="${material.key}_joint_enabled" ${material.jointEnabled ? "checked" : ""} onchange="onSettingsChange()" /></div></td>
-          <td><input type="number" min="0" value="${material.bonusAmount}" id="${material.key}_bonus_amount" class="bonus-input" oninput="onSettingsChange()" /></td>
+          <td><input type="number" min="0" value="${material.bonusAmount}" id="${material.key}_bonus_amount" class="small-input" oninput="onSettingsChange()" /></td>
+          <td><input type="number" min="0" value="${material.jointAmount}" id="${material.key}_joint_amount" class="small-input" oninput="onSettingsChange()" /></td>
           <td id="${material.key}_subtotal">0</td>
           <td id="${material.key}_bonus">0</td>
+          <td id="${material.key}_joint">0</td>
         `;
         tbody.appendChild(tr);
       });
@@ -815,11 +829,12 @@
     }
 
     function getCalcData() {
-      const bonusThreshold = Number(document.getElementById("bonusThreshold").value) || 0;
-      const jointThreshold = Number(document.getElementById("jointThreshold").value) || 0;
+      const bonusThreshold = Number(document.getElementById("bonusThreshold").value) || 1;
+      const jointThreshold = Number(document.getElementById("jointThreshold").value) || 1;
 
       let subtotal = 0;
       let bonusTotal = 0;
+      let jointTotal = 0;
       let jointEligible = false;
       let stoppedCount = 0;
       const details = [];
@@ -831,17 +846,28 @@
         const bonusEnabled = document.getElementById(`${material.key}_bonus_enabled`).checked;
         const jointEnabled = document.getElementById(`${material.key}_joint_enabled`).checked;
         const itemBonusAmount = Number(document.getElementById(`${material.key}_bonus_amount`).value) || 0;
+        const itemJointAmount = Number(document.getElementById(`${material.key}_joint_amount`).value) || 0;
 
         const itemSubtotal = stopped ? 0 : qty * unitPrice;
-        const itemBonus = !stopped && bonusEnabled && qty >= bonusThreshold && qty > 0 ? itemBonusAmount : 0;
+
+        let itemBonus = 0;
+        if (!stopped && bonusEnabled && qty >= bonusThreshold) {
+          const times = Math.floor(qty / bonusThreshold);
+          itemBonus = times * itemBonusAmount;
+        }
+
+        let itemJoint = 0;
+        if (!stopped && jointEnabled && qty >= jointThreshold) {
+          const times = Math.floor(qty / jointThreshold);
+          itemJoint = times * itemJointAmount;
+          if (itemJoint > 0) jointEligible = true;
+        }
 
         if (stopped) stoppedCount++;
-        if (!stopped && jointEnabled && qty >= jointThreshold && qty > 0) {
-          jointEligible = true;
-        }
 
         subtotal += itemSubtotal;
         bonusTotal += itemBonus;
+        jointTotal += itemJoint;
 
         const badge = document.getElementById(`${material.key}_status_badge`);
         badge.textContent = stopped ? "停止中" : "買取中";
@@ -849,6 +875,7 @@
 
         document.getElementById(`${material.key}_subtotal`).innerText = formatNumber(itemSubtotal);
         document.getElementById(`${material.key}_bonus`).innerText = formatNumber(itemBonus);
+        document.getElementById(`${material.key}_joint`).innerText = formatNumber(itemJoint);
 
         if (qty > 0) {
           details.push({
@@ -858,6 +885,7 @@
             unitPrice,
             subtotal: itemSubtotal,
             bonus: itemBonus,
+            joint: itemJoint,
             bonusEnabled,
             jointEnabled,
             stopped
@@ -868,6 +896,7 @@
       return {
         subtotal,
         bonusTotal,
+        jointTotal,
         grandTotal: subtotal,
         details,
         jointEligible,
@@ -892,14 +921,9 @@
       } else {
         calcData.details.forEach((item) => {
           let line = `・${item.name} ${formatNumber(item.qty)}個 × ${formatNumber(item.unitPrice)}円 = ${formatNumber(item.subtotal)}円`;
-          if (item.stopped) {
-            line += " / 買取停止";
-          } else if (item.bonus > 0) {
-            line += ` / ボーナス ${formatNumber(item.bonus)}個`;
-          }
-          if (item.jointEnabled) {
-            line += " / joint対象";
-          }
+          if (item.stopped) line += " / 買取停止";
+          if (!item.stopped && item.bonus > 0) line += ` / ボーナス ${formatNumber(item.bonus)}個`;
+          if (!item.stopped && item.joint > 0) line += ` / joint ${formatNumber(item.joint)}個`;
           lines.push(line);
         });
       }
@@ -907,8 +931,9 @@
       lines.push("");
       lines.push(`小計: ${formatNumber(calcData.subtotal)}円`);
       lines.push(`ボーナス: ${formatNumber(calcData.bonusTotal)}個`);
+      lines.push(`joint: ${formatNumber(calcData.jointTotal)}個`);
       lines.push(`合計: ${formatNumber(calcData.grandTotal)}円`);
-      lines.push(`joint判定: ${calcData.jointEligible ? "対象（joint30個）" : "対象外"}`);
+      lines.push(`joint判定: ${calcData.jointEligible ? "対象" : "対象外"}`);
 
       if (memo) {
         lines.push("");
@@ -930,14 +955,9 @@
       } else {
         record.details.forEach((item) => {
           let line = `・${item.name} ${formatNumber(item.qty)}個 × ${formatNumber(item.unitPrice)}円 = ${formatNumber(item.subtotal)}円`;
-          if (item.stopped) {
-            line += " / 買取停止";
-          } else if (item.bonus > 0) {
-            line += ` / ボーナス ${formatNumber(item.bonus)}個`;
-          }
-          if (item.jointEnabled) {
-            line += " / joint対象";
-          }
+          if (item.stopped) line += " / 買取停止";
+          if (!item.stopped && item.bonus > 0) line += ` / ボーナス ${formatNumber(item.bonus)}個`;
+          if (!item.stopped && item.joint > 0) line += ` / joint ${formatNumber(item.joint)}個`;
           lines.push(line);
         });
       }
@@ -945,8 +965,9 @@
       lines.push("");
       lines.push(`小計: ${formatNumber(record.subtotal)}円`);
       lines.push(`ボーナス: ${formatNumber(record.bonusTotal)}個`);
+      lines.push(`joint: ${formatNumber(record.jointTotal)}個`);
       lines.push(`合計: ${formatNumber(record.grandTotal)}円`);
-      lines.push(`joint判定: ${record.jointEligible ? "対象（joint30個）" : "対象外"}`);
+      lines.push(`joint判定: ${record.jointEligible ? "対象" : "対象外"}`);
 
       if (record.memo) {
         lines.push("");
@@ -960,6 +981,7 @@
       const data = getCalcData();
       document.getElementById("subtotal").innerText = formatNumber(data.subtotal);
       document.getElementById("bonusTotal").innerText = formatNumber(data.bonusTotal);
+      document.getElementById("jointTotal").innerText = formatNumber(data.jointTotal);
       document.getElementById("grandTotal").innerText = formatNumber(data.grandTotal);
       document.getElementById("jointStatus").innerText = data.jointEligible ? "対象" : "対象外";
       document.getElementById("stoppedCount").innerText = formatNumber(data.stoppedCount);
@@ -1102,6 +1124,7 @@
         memo,
         subtotal: calcData.subtotal,
         bonusTotal: calcData.bonusTotal,
+        jointTotal: calcData.jointTotal,
         grandTotal: calcData.grandTotal,
         jointEligible: calcData.jointEligible,
         details: calcData.details
@@ -1144,14 +1167,9 @@
 
           const detailText = record.details.map((item) => {
             let t = `${item.name}: ${formatNumber(item.qty)}個 × ${formatNumber(item.unitPrice)}円 = ${formatNumber(item.subtotal)}円`;
-            if (item.stopped) {
-              t += " / 買取停止";
-            } else if (item.bonus > 0) {
-              t += ` / ボーナス ${formatNumber(item.bonus)}個`;
-            }
-            if (item.jointEnabled) {
-              t += " / joint対象";
-            }
+            if (item.stopped) t += " / 買取停止";
+            if (!item.stopped && item.bonus > 0) t += ` / ボーナス ${formatNumber(item.bonus)}個`;
+            if (!item.stopped && item.joint > 0) t += ` / joint ${formatNumber(item.joint)}個`;
             return t;
           }).join(" / ");
 
@@ -1172,7 +1190,7 @@
             <div class="history-name">${nameLine}</div>
             <div class="history-total">${formatNumber(record.grandTotal)} 円</div>
             <div class="history-detail">${detailText}</div>
-            <div class="history-memo">ボーナス: ${formatNumber(record.bonusTotal)}個 / joint判定: ${record.jointEligible ? "対象（joint30個）" : "対象外"}</div>
+            <div class="history-memo">ボーナス: ${formatNumber(record.bonusTotal)}個 / joint: ${formatNumber(record.jointTotal)}個 / joint判定: ${record.jointEligible ? "対象" : "対象外"}</div>
             ${record.memo ? `<div class="history-memo">メモ: ${record.memo}</div>` : ""}
             <div class="history-actions no-print">
               <button class="btn-copy" onclick="copyHistoryItem(${record.id})">この履歴をコピー</button>
@@ -1250,7 +1268,7 @@
       }
 
       const rows = [
-        ["日時", "担当", "相手", "小計(円)", "ボーナス(個)", "合計(円)", "joint判定", "メモ", "内訳"]
+        ["日時", "担当", "相手", "小計(円)", "ボーナス(個)", "joint(個)", "合計(円)", "joint判定", "メモ", "内訳"]
       ];
 
       history.forEach(record => {
@@ -1258,7 +1276,7 @@
           let t = `${item.name}:${item.qty}個×${item.unitPrice}円=${item.subtotal}円`;
           if (item.stopped) t += "(停止)";
           if (item.bonus > 0) t += `+ボーナス${item.bonus}個`;
-          if (item.jointEnabled) t += "(joint対象)";
+          if (item.joint > 0) t += `+joint${item.joint}個`;
           return t;
         }).join(" / ");
 
@@ -1268,6 +1286,7 @@
           record.customerName || "",
           record.subtotal,
           record.bonusTotal,
+          record.jointTotal,
           record.grandTotal,
           record.jointEligible ? "対象" : "対象外",
           record.memo || "",
@@ -1304,6 +1323,7 @@
         document.getElementById(`${material.key}_bonus_enabled`).checked = material.bonusEnabled;
         document.getElementById(`${material.key}_joint_enabled`).checked = material.jointEnabled;
         document.getElementById(`${material.key}_bonus_amount`).value = material.bonusAmount;
+        document.getElementById(`${material.key}_joint_amount`).value = material.jointAmount;
       });
 
       hideMainCopyStatus();
