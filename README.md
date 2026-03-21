@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>なにわモーター 素材買取管理 超完全版</title>
+  <title>なにわモーター 素材買取管理 超完全版【全画面版】</title>
   <style>
     * { box-sizing: border-box; }
 
@@ -43,28 +43,29 @@
     }
 
     .container {
-      width: 100%;
-      max-width: none;
+      width: 100vw;
+      max-width: 100vw;
       margin: 0;
-      padding: 12px 16px 90px;
+      padding: 6px 6px 90px;
     }
 
     .header {
       width: 100%;
       background: rgba(10, 20, 16, 0.94);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px 22px;
+      border-radius: 14px;
+      padding: 14px 16px;
       box-shadow: var(--shadow);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .title {
       margin: 0;
       text-align: center;
-      font-size: 34px;
+      font-size: 32px;
       color: var(--accent);
       letter-spacing: 1px;
+      line-height: 1.25;
     }
 
     .subtitle {
@@ -72,7 +73,7 @@
       margin-top: 6px;
       color: #a9d8bd;
       font-size: 13px;
-      line-height: 1.7;
+      line-height: 1.6;
     }
 
     .lock-screen {
@@ -105,48 +106,49 @@
       width: 100%;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 8px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.22);
     }
 
     .section-title {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       color: var(--accent2);
-      font-size: 19px;
+      font-size: 18px;
+      line-height: 1.3;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
-      gap: 14px;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+      gap: 10px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
     .summary {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 12px;
     }
 
     label {
       display: block;
       font-size: 13px;
       color: #b7d9c4;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     input[type="text"],
@@ -158,7 +160,7 @@
       color: #effff7;
       border: 1px solid #315544;
       border-radius: 10px;
-      padding: 11px 12px;
+      padding: 10px 11px;
       outline: none;
       transition: 0.15s ease;
     }
@@ -170,7 +172,7 @@
     }
 
     textarea {
-      min-height: 110px;
+      min-height: 104px;
       resize: vertical;
     }
 
@@ -185,14 +187,14 @@
       overflow-x: auto;
       overflow-y: visible;
       border: 1px solid #294537;
-      border-radius: 16px;
+      border-radius: 12px;
       background: rgba(5, 10, 8, 0.25);
       -webkit-overflow-scrolling: touch;
     }
 
     table {
       width: 100%;
-      min-width: 1850px;
+      min-width: 2200px;
       border-collapse: collapse;
     }
 
@@ -209,7 +211,7 @@
 
     th, td {
       border: 1px solid #2f4e40;
-      padding: 12px 8px;
+      padding: 10px 6px;
       text-align: center;
       vertical-align: middle;
     }
@@ -249,7 +251,7 @@
     }
 
     .material-name {
-      min-width: 160px;
+      min-width: 170px;
       font-weight: bold;
       white-space: nowrap;
     }
@@ -259,7 +261,7 @@
       justify-content: center;
       align-items: center;
       gap: 6px;
-      min-width: 150px;
+      min-width: 160px;
     }
 
     .qty-btn {
@@ -282,34 +284,34 @@
     }
 
     .qty-input {
-      width: 120px;
-      min-width: 120px;
+      width: 126px;
+      min-width: 126px;
       text-align: right;
       font-size: 18px;
-      padding: 12px 10px;
+      padding: 11px 10px;
       font-weight: bold;
     }
 
     .price-input {
-      width: 120px;
-      min-width: 120px;
+      width: 126px;
+      min-width: 126px;
       text-align: right;
       font-size: 15px;
-      padding: 11px 10px;
+      padding: 10px 10px;
     }
 
     .small-input {
-      width: 96px;
-      min-width: 96px;
+      width: 100px;
+      min-width: 100px;
       margin: 0 auto;
       text-align: center;
       font-size: 15px;
-      padding: 10px 8px;
+      padding: 9px 8px;
       font-weight: bold;
     }
 
     .result-cell {
-      min-width: 110px;
+      min-width: 116px;
       font-size: 15px;
       font-weight: bold;
       white-space: nowrap;
@@ -322,22 +324,28 @@
     .summary-box {
       background: var(--card2);
       border: 1px solid var(--line2);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 10px;
       text-align: center;
+      min-height: 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .summary-title {
       font-size: 12px;
       color: #a8d2b8;
       margin-bottom: 6px;
+      line-height: 1.4;
     }
 
     .summary-value {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: bold;
       color: #ffffff;
       word-break: break-word;
+      line-height: 1.25;
     }
 
     .summary-value.main {
@@ -347,41 +355,42 @@
     .mini-box {
       background: var(--card2);
       border: 1px solid var(--line2);
-      border-radius: 14px;
-      padding: 14px;
-      min-height: 110px;
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 104px;
     }
 
     .mini-box-title {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       color: var(--accent2);
-      font-size: 16px;
+      font-size: 15px;
     }
 
     .big-stat {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: bold;
       color: #ffffff;
+      line-height: 1.25;
     }
 
     .muted {
       color: var(--muted);
       font-size: 12px;
       margin-top: 6px;
-      line-height: 1.7;
+      line-height: 1.6;
     }
 
     .buttons {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
     button.main-btn {
       border: none;
       border-radius: 10px;
-      padding: 11px 16px;
+      padding: 10px 14px;
       cursor: pointer;
       font-size: 14px;
       font-weight: bold;
@@ -403,14 +412,14 @@
     .history-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .history-item {
       background: var(--card2);
       border: 1px solid #294537;
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 12px;
     }
 
     .history-top {
@@ -432,7 +441,7 @@
 
     .history-total {
       color: var(--accent);
-      font-size: 24px;
+      font-size: 22px;
       font-weight: bold;
       margin-bottom: 8px;
     }
@@ -476,7 +485,7 @@
     .rank-list {
       margin: 0;
       padding-left: 18px;
-      line-height: 1.9;
+      line-height: 1.8;
       color: #eefcf4;
     }
 
@@ -522,7 +531,7 @@
       height: 100%;
       background: rgba(20, 40, 32, 0.7);
       border: 1px solid #305342;
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 12px 14px;
       font-size: 13px;
       color: #d4eee0;
@@ -531,18 +540,18 @@
 
     .quick-panel {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 14px;
+      bottom: 14px;
       z-index: 1000;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .fab {
       border: none;
       border-radius: 999px;
-      padding: 14px 18px;
+      padding: 13px 16px;
       cursor: pointer;
       font-weight: bold;
       font-size: 14px;
@@ -572,7 +581,7 @@
       justify-content: center;
       align-items: center;
       z-index: 3000;
-      padding: 18px;
+      padding: 12px;
     }
 
     .summary-modal.show {
@@ -580,12 +589,12 @@
     }
 
     .summary-modal-card {
-      width: min(1180px, 96vw);
-      max-height: 92vh;
+      width: min(1400px, 98vw);
+      max-height: 94vh;
       overflow: hidden;
       background: linear-gradient(180deg, rgba(12,20,16,0.98), rgba(8,14,11,0.98));
       border: 1px solid #2f5442;
-      border-radius: 22px;
+      border-radius: 18px;
       box-shadow: 0 24px 60px rgba(0,0,0,0.5);
       display: flex;
       flex-direction: column;
@@ -596,7 +605,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 18px 18px 12px;
+      padding: 16px 16px 10px;
       border-bottom: 1px solid #274638;
     }
 
@@ -604,28 +613,30 @@
       margin: 0;
       font-size: 24px;
       color: var(--accent);
+      line-height: 1.25;
     }
 
     .summary-modal-sub {
       color: #a9d8bd;
       font-size: 13px;
       margin-top: 4px;
+      line-height: 1.6;
     }
 
     .summary-modal-body {
-      padding: 16px 18px;
+      padding: 14px 16px;
       overflow: auto;
       flex: 1;
     }
 
     .summary-modal-textarea {
       width: 100%;
-      min-height: 420px;
-      height: 55vh;
+      min-height: 460px;
+      height: 64vh;
       background: #07100c;
       color: #f4fff8;
       border: 1px solid #355746;
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 16px;
       line-height: 1.8;
       font-size: 15px;
@@ -637,7 +648,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 14px 18px 18px;
+      padding: 12px 16px 16px;
       border-top: 1px solid #274638;
     }
 
@@ -684,6 +695,8 @@
       }
 
       .container {
+        width: 100%;
+        max-width: 100%;
         padding: 0;
       }
 
@@ -715,13 +728,13 @@
       }
     }
 
-    @media (max-width: 1600px) {
+    @media (max-width: 1700px) {
       .summary {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 1200px) {
+    @media (max-width: 1300px) {
       .grid-2,
       .grid-3,
       .grid-4,
@@ -730,7 +743,7 @@
       }
 
       .summary-modal-card {
-        width: min(1000px, 96vw);
+        width: min(1180px, 98vw);
       }
     }
 
@@ -743,29 +756,33 @@
       }
 
       .container {
-        padding: 10px 12px 90px;
+        width: 100%;
+        max-width: 100%;
+        padding: 8px 8px 90px;
       }
 
       .title {
-        font-size: 28px;
+        font-size: 26px;
       }
 
       .header {
-        padding: 16px;
+        padding: 14px;
       }
 
       .card {
-        padding: 12px;
+        padding: 10px;
       }
 
       table {
-        min-width: 1650px;
+        min-width: 1750px;
       }
     }
 
     @media (max-width: 700px) {
       .container {
-        padding: 8px 8px 88px;
+        width: 100%;
+        max-width: 100%;
+        padding: 6px 6px 88px;
       }
 
       .title {
@@ -838,7 +855,7 @@
   <div id="appWrapper" class="hidden">
     <div class="container">
       <div class="header">
-        <h1 class="title">なにわモーター 素材買取 超完全版</h1>
+        <h1 class="title">なにわモーター 素材買取 超完全版【全画面版】</h1>
         <div class="subtitle">
           買取、ボーナス、joint、履歴、ランキング、CSV、印刷、明細専用ポップアップまで搭載した現場用コントロール盤
         </div>
@@ -865,13 +882,13 @@
           </div>
         </div>
 
-        <div class="grid-2" style="margin-top:14px;">
+        <div class="grid-2" style="margin-top:12px;">
           <div>
             <label for="memo">メモ</label>
             <textarea id="memo" placeholder="例: 金属くず多め / 急ぎ案件 / joint対象"></textarea>
           </div>
           <div>
-            <div class="help-note" style="margin-top:28px;">
+            <div class="help-note" style="margin-top:26px;">
               ボーナス対象、joint対象、ボーナス個数、joint個数は素材ごとに個別設定です。<br>
               例: 2000で30個、4000で60個のように倍数計算されます。<br>
               右下の固定ボタンから、いつでもコピペ用明細を大きく開けます。
@@ -966,7 +983,7 @@
               <div class="muted">件数: <span id="monthCount">0</span></div>
             </div>
           </div>
-          <div class="mini-box" style="margin-top:12px;">
+          <div class="mini-box" style="margin-top:10px;">
             <h3 class="mini-box-title">最新取引先</h3>
             <div class="big-stat" id="latestCustomer" style="font-size:18px;">-</div>
           </div>
@@ -980,7 +997,7 @@
               <li>まだデータがありません</li>
             </ol>
           </div>
-          <div class="mini-box" style="margin-top:12px;">
+          <div class="mini-box" style="margin-top:10px;">
             <h3 class="mini-box-title">業者ランキング</h3>
             <ol class="rank-list" id="customerRanking">
               <li>まだデータがありません</li>
