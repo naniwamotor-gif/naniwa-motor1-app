@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>なにわモーター 素材買取管理 超完全版【フルワイド実務版】</title>
+  <title>なにわモーター 素材買取管理 Ver.2026-03-22-FW3</title>
   <style>
     * { box-sizing: border-box; }
 
@@ -75,6 +75,22 @@
       color: #a9d8bd;
       font-size: 13px;
       line-height: 1.6;
+    }
+
+    .version-badge {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: #d8fff0;
+      background: rgba(89, 240, 168, 0.12);
+      border: 1px solid rgba(89, 240, 168, 0.35);
+      border-radius: 999px;
+      padding: 6px 10px;
+      display: inline-block;
+    }
+
+    .version-wrap {
+      text-align: center;
     }
 
     .lock-screen {
@@ -767,9 +783,12 @@
   <div id="appWrapper" class="hidden">
     <div class="container">
       <div class="header">
-        <h1 class="title">なにわモーター 素材買取 超完全版【フルワイド実務版】</h1>
+        <h1 class="title">なにわモーター 素材買取 超完全版</h1>
         <div class="subtitle">
           買取、ボーナス、joint、履歴、ランキング、CSV、印刷、明細常設まで搭載した現場用コントロール盤
+        </div>
+        <div class="version-wrap">
+          <div class="version-badge">現在の版: Ver.2026-03-22-FW3</div>
         </div>
       </div>
 
@@ -934,6 +953,8 @@
   </div>
 
   <script>
+    const APP_VERSION = "Ver.2026-03-22-FW3";
+
     const materials = [
       { key: "iron", name: "鉄", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 },
       { key: "aluminum", name: "アルミ", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 },
@@ -946,11 +967,11 @@
       { key: "rubber", name: "ゴム", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 }
     ];
 
-    const HISTORY_KEY = "naniwa_motor_complete_history_v11";
-    const SETTINGS_KEY = "naniwa_motor_settings_v11";
-    const PASSCODE_KEY = "naniwa_motor_passcode_v6";
-    const RANKING_KEY = "naniwa_motor_ranking_v7";
-    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v7";
+    const HISTORY_KEY = "naniwa_motor_complete_history_fw3";
+    const SETTINGS_KEY = "naniwa_motor_settings_fw3";
+    const PASSCODE_KEY = "naniwa_motor_passcode_fw3";
+    const RANKING_KEY = "naniwa_motor_ranking_fw3";
+    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_fw3";
 
     function formatNumber(num) {
       return Number(num || 0).toLocaleString("ja-JP");
@@ -1202,7 +1223,7 @@
       const calcData = getCalcData();
 
       const lines = [];
-      lines.push("【なにわモーター 素材買取明細】");
+      lines.push(`【なにわモーター 素材買取明細 / ${APP_VERSION}】`);
       if (staffName) lines.push(`担当: ${staffName}`);
       if (customerName) lines.push(`相手: ${customerName}`);
       lines.push("");
@@ -1236,7 +1257,7 @@
 
     function buildHistoryCopyText(record) {
       const lines = [];
-      lines.push("【なにわモーター 素材買取明細】");
+      lines.push(`【なにわモーター 素材買取明細 / ${APP_VERSION}】`);
       if (record.staffName) lines.push(`担当: ${record.staffName}`);
       if (record.customerName) lines.push(`相手: ${record.customerName}`);
       lines.push("");
@@ -1276,7 +1297,7 @@
     async function copyInlineSummary() {
       try {
         await navigator.clipboard.writeText(buildSummaryText());
-        alert("明細をコピーしました。");
+        alert(`${APP_VERSION} の明細をコピーしました。`);
       } catch (e) {
         alert("コピーに失敗しました。");
       }
@@ -1403,6 +1424,7 @@
         id: Date.now(),
         datetime: getNowString(),
         dateKey: getTodayKey(),
+        version: APP_VERSION,
         staffName,
         customerName,
         memo,
@@ -1421,7 +1443,7 @@
       saveHistoryToStorage(history);
       updateRankingDataFromRecord(record);
       renderHistory();
-      alert("履歴を保存しました。");
+      alert(`${APP_VERSION} で履歴を保存しました。`);
     }
 
     function deleteHistoryItem(id) {
@@ -1469,7 +1491,7 @@
           div.className = "history-item";
           div.innerHTML = `
             <div class="history-top">
-              <div>${index + 1}件目</div>
+              <div>${index + 1}件目 / ${record.version || APP_VERSION}</div>
               <div>${record.datetime}</div>
             </div>
             <div class="history-name">${nameLine}</div>
@@ -1554,7 +1576,7 @@
       }
 
       const rows = [
-        ["日時", "担当", "相手", "小計(円)", "ボーナス(個)", "joint(個)", "合計(円)", "joint判定", "メモ", "内訳"]
+        ["版", "日時", "担当", "相手", "小計(円)", "ボーナス(個)", "joint(個)", "合計(円)", "joint判定", "メモ", "内訳"]
       ];
 
       history.forEach(record => {
@@ -1567,6 +1589,7 @@
         }).join(" / ");
 
         rows.push([
+          record.version || APP_VERSION,
           record.datetime,
           record.staffName || "",
           record.customerName || "",
@@ -1588,7 +1611,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `naniwa_motor_history_${Date.now()}.csv`;
+      a.download = `naniwa_motor_history_fw3_${Date.now()}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
