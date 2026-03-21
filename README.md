@@ -161,15 +161,6 @@
       margin: 0;
     }
 
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      color: #e9fff4;
-      margin-top: 8px;
-    }
-
     table {
       width: 100%;
       border-collapse: collapse;
@@ -280,6 +271,21 @@
       line-height: 1.7;
     }
 
+    .copy-status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+      background: rgba(0, 193, 106, 0.15);
+      color: #85ffc5;
+      border: 1px solid rgba(0, 193, 106, 0.45);
+    }
+
+    .copy-status.show {
+      display: block;
+    }
+
     .history-list {
       display: flex;
       flex-direction: column;
@@ -335,6 +341,22 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .copied-badge {
+      display: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: rgba(0, 193, 106, 0.15);
+      color: #85ffc5;
+      border: 1px solid rgba(0, 193, 106, 0.45);
+    }
+
+    .copied-badge.show {
+      display: inline-block;
     }
 
     .rank-list {
@@ -551,11 +573,12 @@
 
         <div class="buttons">
           <button class="btn-save" onclick="saveHistory()">この内容を履歴に保存</button>
-          <button class="btn-copy" onclick="copySummary()">コピペ用明細をコピー</button>
+          <button class="btn-copy" id="copySummaryBtn" onclick="copySummary()">コピペ用明細をコピー</button>
           <button class="btn-print" onclick="window.print()">印刷</button>
           <button class="btn-copy" onclick="downloadCSV()">CSV出力</button>
           <button class="btn-reset" onclick="resetInputs()">入力をリセット</button>
           <button class="btn-delete" onclick="deleteAllHistory()">履歴を全削除</button>
+          <button class="btn-delete" onclick="deleteRankingData()">ランキングを全削除</button>
           <button class="btn-lock no-print" onclick="lockApp()">ロック</button>
         </div>
       </div>
@@ -566,6 +589,7 @@
           <div class="copy-box">
             <textarea id="summaryText" readonly></textarea>
           </div>
+          <div id="copyStatus" class="copy-status">この明細はコピー済みです。</div>
           <div class="muted">Discordや案内文にそのまま貼りやすい形です。</div>
         </div>
 
@@ -631,9 +655,11 @@
       { key: "rubber", name: "ゴム", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30 }
     ];
 
-    const HISTORY_KEY = "naniwa_motor_complete_history_v3";
-    const SETTINGS_KEY = "naniwa_motor_settings_v3";
+    const HISTORY_KEY = "naniwa_motor_complete_history_v4";
+    const SETTINGS_KEY = "naniwa_motor_settings_v4";
     const PASSCODE_KEY = "naniwa_motor_passcode_v1";
+    const RANKING_KEY = "naniwa_motor_ranking_v1";
+    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v1";
 
     function formatNumber(num) {
       return Number(num || 0).toLocaleString("ja-JP");
@@ -892,6 +918,44 @@
       return lines.join("\n");
     }
 
+    function buildHistoryCopyText(record) {
+      const lines = [];
+      lines.push("【なにわモーター 素材買取明細】");
+      if (record.staffName) lines.push(`担当: ${record.staffName}`);
+      if (record.customerName) lines.push(`相手: ${record.customerName}`);
+      lines.push("");
+
+      if (!record.details || record.details.length === 0) {
+        lines.push("素材入力なし");
+      } else {
+        record.details.forEach((item) => {
+          let line = `・${item.name} ${formatNumber(item.qty)}個 × ${formatNumber(item.unitPrice)}円 = ${formatNumber(item.subtotal)}円`;
+          if (item.stopped) {
+            line += " / 買取停止";
+          } else if (item.bonus > 0) {
+            line += ` / ボーナス ${formatNumber(item.bonus)}個`;
+          }
+          if (item.jointEnabled) {
+            line += " / joint対象";
+          }
+          lines.push(line);
+        });
+      }
+
+      lines.push("");
+      lines.push(`小計: ${formatNumber(record.subtotal)}円`);
+      lines.push(`ボーナス: ${formatNumber(record.bonusTotal)}個`);
+      lines.push(`合計: ${formatNumber(record.grandTotal)}円`);
+      lines.push(`joint判定: ${record.jointEligible ? "対象（joint30個）" : "対象外"}`);
+
+      if (record.memo) {
+        lines.push("");
+        lines.push(`メモ: ${record.memo}`);
+      }
+
+      return lines.join("\n");
+    }
+
     function calc() {
       const data = getCalcData();
       document.getElementById("subtotal").innerText = formatNumber(data.subtotal);
@@ -900,6 +964,7 @@
       document.getElementById("jointStatus").innerText = data.jointEligible ? "対象" : "対象外";
       document.getElementById("stoppedCount").innerText = formatNumber(data.stoppedCount);
       document.getElementById("summaryText").value = buildSummaryText();
+      hideMainCopyStatus();
       saveSettings();
     }
 
@@ -915,6 +980,106 @@
 
     function saveHistoryToStorage(history) {
       localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+    }
+
+    function loadRankingData() {
+      const raw = localStorage.getItem(RANKING_KEY);
+      if (!raw) return { materialTotals: {}, customerTotals: {} };
+      try {
+        const parsed = JSON.parse(raw);
+        return {
+          materialTotals: parsed.materialTotals || {},
+          customerTotals: parsed.customerTotals || {}
+        };
+      } catch (e) {
+        return { materialTotals: {}, customerTotals: {} };
+      }
+    }
+
+    function saveRankingData(data) {
+      localStorage.setItem(RANKING_KEY, JSON.stringify(data));
+    }
+
+    function updateRankingDataFromRecord(record) {
+      const ranking = loadRankingData();
+      const customer = record.customerName || "名無し";
+      ranking.customerTotals[customer] = (ranking.customerTotals[customer] || 0) + (Number(record.grandTotal) || 0);
+
+      record.details.forEach((item) => {
+        ranking.materialTotals[item.name] = (ranking.materialTotals[item.name] || 0) + (Number(item.qty) || 0);
+      });
+
+      saveRankingData(ranking);
+    }
+
+    function deleteRankingData() {
+      const ok = confirm("ランキングデータをすべて削除します。よろしいですか？");
+      if (!ok) return;
+      localStorage.removeItem(RANKING_KEY);
+      renderRankings();
+    }
+
+    function loadCopiedHistoryIds() {
+      const raw = localStorage.getItem(COPIED_HISTORY_KEY);
+      if (!raw) return [];
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCopiedHistoryIds(ids) {
+      localStorage.setItem(COPIED_HISTORY_KEY, JSON.stringify(ids));
+    }
+
+    function markHistoryCopied(id) {
+      const ids = loadCopiedHistoryIds();
+      if (!ids.includes(id)) {
+        ids.push(id);
+        saveCopiedHistoryIds(ids);
+      }
+    }
+
+    function isHistoryCopied(id) {
+      return loadCopiedHistoryIds().includes(id);
+    }
+
+    function hideMainCopyStatus() {
+      const status = document.getElementById("copyStatus");
+      const btn = document.getElementById("copySummaryBtn");
+      status.classList.remove("show");
+      btn.textContent = "コピペ用明細をコピー";
+    }
+
+    async function copySummary() {
+      const text = document.getElementById("summaryText").value;
+      try {
+        await navigator.clipboard.writeText(text);
+        const status = document.getElementById("copyStatus");
+        const btn = document.getElementById("copySummaryBtn");
+        status.classList.add("show");
+        btn.textContent = "コピー済み！";
+      } catch (e) {
+        alert("コピーに失敗しました。");
+      }
+    }
+
+    async function copyHistoryItem(id) {
+      const history = loadHistory();
+      const record = history.find(item => item.id === id);
+      if (!record) {
+        alert("履歴が見つかりません。");
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(buildHistoryCopyText(record));
+        markHistoryCopied(id);
+        renderHistory();
+      } catch (e) {
+        alert("コピーに失敗しました。");
+      }
     }
 
     function saveHistory() {
@@ -947,6 +1112,7 @@
       if (history.length > 10) history.length = 10;
 
       saveHistoryToStorage(history);
+      updateRankingDataFromRecord(record);
       renderHistory();
       alert("履歴を保存しました。");
     }
@@ -956,6 +1122,10 @@
       if (!ok) return;
       const history = loadHistory().filter(item => item.id !== id);
       saveHistoryToStorage(history);
+
+      const copiedIds = loadCopiedHistoryIds().filter(item => item !== id);
+      saveCopiedHistoryIds(copiedIds);
+
       renderHistory();
     }
 
@@ -990,6 +1160,8 @@
           if (record.customerName) nameParts.push(`相手 ${record.customerName}`);
           const nameLine = nameParts.length ? nameParts.join(" / ") : "担当・相手未入力";
 
+          const copied = isHistoryCopied(record.id);
+
           const div = document.createElement("div");
           div.className = "history-item";
           div.innerHTML = `
@@ -1003,6 +1175,8 @@
             <div class="history-memo">ボーナス: ${formatNumber(record.bonusTotal)}個 / joint判定: ${record.jointEligible ? "対象（joint30個）" : "対象外"}</div>
             ${record.memo ? `<div class="history-memo">メモ: ${record.memo}</div>` : ""}
             <div class="history-actions no-print">
+              <button class="btn-copy" onclick="copyHistoryItem(${record.id})">この履歴をコピー</button>
+              <span class="copied-badge ${copied ? "show" : ""}">コピー済み</span>
               <button class="btn-delete" onclick="deleteHistoryItem(${record.id})">この履歴を削除</button>
             </div>
           `;
@@ -1012,7 +1186,7 @@
 
       document.getElementById("historyGrandTotal").innerText = formatNumber(historyGrandTotal);
       renderPeriodStats(history);
-      renderRankings(history);
+      renderRankings();
     }
 
     function renderPeriodStats(history) {
@@ -1047,24 +1221,13 @@
       document.getElementById("latestCustomer").innerText = latestCustomer;
     }
 
-    function renderRankings(history) {
-      const materialTotals = {};
-      const customerTotals = {};
-
-      history.forEach(record => {
-        const customer = record.customerName || "名無し";
-        customerTotals[customer] = (customerTotals[customer] || 0) + (Number(record.grandTotal) || 0);
-
-        record.details.forEach(item => {
-          materialTotals[item.name] = (materialTotals[item.name] || 0) + (Number(item.qty) || 0);
-        });
-      });
-
-      const materialRanking = Object.entries(materialTotals)
+    function renderRankings() {
+      const ranking = loadRankingData();
+      const materialRanking = Object.entries(ranking.materialTotals)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 5);
 
-      const customerRanking = Object.entries(customerTotals)
+      const customerRanking = Object.entries(ranking.customerTotals)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 5);
 
@@ -1077,16 +1240,6 @@
         customerRanking.length === 0
           ? "<li>まだデータがありません</li>"
           : customerRanking.map(([name, total]) => `<li>${name} - ${formatNumber(total)}円</li>`).join("");
-    }
-
-    async function copySummary() {
-      const text = document.getElementById("summaryText").value;
-      try {
-        await navigator.clipboard.writeText(text);
-        alert("明細をコピーしました。");
-      } catch (e) {
-        alert("コピーに失敗しました。");
-      }
     }
 
     function downloadCSV() {
@@ -1153,6 +1306,7 @@
         document.getElementById(`${material.key}_bonus_amount`).value = material.bonusAmount;
       });
 
+      hideMainCopyStatus();
       calc();
     }
 
@@ -1160,12 +1314,14 @@
       const ok = confirm("履歴をすべて削除します。よろしいですか？");
       if (!ok) return;
       localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(COPIED_HISTORY_KEY);
       renderHistory();
     }
 
     loadSettings();
     renderTable();
     calc();
+    renderRankings();
 
     document.getElementById("unlockCode").addEventListener("keydown", (e) => {
       if (e.key === "Enter") unlockApp();
