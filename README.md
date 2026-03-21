@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>なにわモーター 素材買取管理</title>
+  <title>なにわモーター 素材買取管理 完全版</title>
   <style>
     * { box-sizing: border-box; }
 
     :root {
       --bg1: #08110d;
       --bg2: #0d1712;
-      --card: rgba(14, 24, 19, 0.95);
+      --card: rgba(14, 24, 19, 0.96);
       --card2: #0a120e;
       --line: #234335;
       --line2: #2d4b3d;
@@ -24,36 +24,37 @@
       --gray: #6b7f74;
       --yellow: #ffd166;
       --purple: #7c3aed;
+      --shadow: 0 12px 32px rgba(0,0,0,0.28);
     }
 
     body {
       margin: 0;
       font-family: "Yu Gothic", "Hiragino Sans", sans-serif;
       background:
-        radial-gradient(circle at top, rgba(0, 180, 120, 0.15), transparent 30%),
+        radial-gradient(circle at top, rgba(0, 180, 120, 0.14), transparent 30%),
         linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
       color: var(--text);
     }
 
     .container {
-      max-width: 1800px;
+      max-width: 1900px;
       margin: 24px auto;
       padding: 16px;
     }
 
     .header {
-      background: rgba(10, 20, 16, 0.92);
+      background: rgba(10, 20, 16, 0.94);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 22px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      box-shadow: var(--shadow);
       margin-bottom: 18px;
     }
 
     .title {
       margin: 0;
       text-align: center;
-      font-size: 36px;
+      font-size: 38px;
       color: var(--accent);
       letter-spacing: 1px;
     }
@@ -63,16 +64,17 @@
       margin-top: 8px;
       color: #a9d8bd;
       font-size: 14px;
+      line-height: 1.7;
     }
 
     .lock-screen {
-      max-width: 520px;
+      max-width: 540px;
       margin: 80px auto;
       background: rgba(10, 20, 16, 0.95);
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 28px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+      box-shadow: var(--shadow);
     }
 
     .lock-title {
@@ -88,7 +90,7 @@
       color: var(--muted);
       margin-bottom: 20px;
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
     .card {
@@ -147,42 +149,171 @@
       color: #effff7;
       border: 1px solid #315544;
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 12px 12px;
       outline: none;
+      transition: 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(89, 240, 168, 0.1);
     }
 
     textarea {
-      min-height: 100px;
+      min-height: 110px;
       resize: vertical;
     }
 
     input[type="checkbox"] {
-      transform: scale(1.1);
+      transform: scale(1.08);
       margin: 0;
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #294537;
+      border-radius: 16px;
+      background: rgba(5, 10, 8, 0.25);
     }
 
     table {
       width: 100%;
+      min-width: 2250px;
       border-collapse: collapse;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #0c1510;
+      color: var(--accent2);
+      font-size: 14px;
+      white-space: nowrap;
+      box-shadow: inset 0 -1px 0 #274638;
     }
 
     th, td {
       border: 1px solid #2f4e40;
-      padding: 10px 8px;
+      padding: 14px 10px;
       text-align: center;
       vertical-align: middle;
     }
 
-    th {
+    td {
+      background: #101a15;
+      font-size: 14px;
+      transition: background 0.15s ease;
+    }
+
+    tr.active-row td {
+      background: rgba(40, 120, 80, 0.20);
+    }
+
+    tr.stopped-row td {
+      background: rgba(130, 45, 45, 0.16);
+    }
+
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 4;
+      background: #101a15;
+    }
+
+    thead .sticky-col {
+      z-index: 6;
       background: #0c1510;
-      color: var(--accent2);
-      font-size: 13px;
+    }
+
+    tr.active-row .sticky-col {
+      background: rgba(40, 120, 80, 0.28);
+    }
+
+    tr.stopped-row .sticky-col {
+      background: rgba(130, 45, 45, 0.22);
+    }
+
+    .material-name {
+      min-width: 150px;
+      font-weight: bold;
       white-space: nowrap;
     }
 
-    td {
-      background: #101a15;
-      font-size: 13px;
+    .qty-control {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      min-width: 180px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      min-width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #355746;
+      background: #0b1510;
+      color: #fff;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .qty-btn:hover {
+      background: #122019;
+    }
+
+    .qty-input {
+      width: 120px;
+      min-width: 120px;
+      text-align: right;
+      font-size: 18px;
+      padding: 14px 10px;
+      font-weight: bold;
+    }
+
+    .price-input {
+      width: 120px;
+      min-width: 120px;
+      text-align: right;
+      font-size: 15px;
+      padding: 12px 10px;
+    }
+
+    .small-input {
+      width: 100px;
+      min-width: 100px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 15px;
+      padding: 11px 8px;
+      font-weight: bold;
+    }
+
+    .result-cell {
+      min-width: 110px;
+      font-size: 15px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .subtotal-cell {
+      color: #ffffff;
+    }
+
+    .bonus-cell {
+      color: var(--yellow);
+    }
+
+    .joint-cell {
+      color: #caa5ff;
     }
 
     .summary-box {
@@ -234,7 +365,7 @@
       color: var(--muted);
       font-size: 12px;
       margin-top: 6px;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     .buttons {
@@ -244,7 +375,7 @@
       margin-top: 18px;
     }
 
-    button {
+    button.main-btn {
       border: none;
       border-radius: 10px;
       padding: 11px 16px;
@@ -254,7 +385,7 @@
       transition: 0.15s ease;
     }
 
-    button:hover {
+    button.main-btn:hover {
       transform: translateY(-1px);
       opacity: 0.95;
     }
@@ -267,8 +398,9 @@
     .btn-lock { background: var(--purple); color: white; }
 
     .copy-box textarea {
-      min-height: 260px;
-      line-height: 1.7;
+      min-height: 280px;
+      line-height: 1.75;
+      font-size: 14px;
     }
 
     .copy-status {
@@ -404,10 +536,14 @@
       align-items: center;
     }
 
-    .small-input {
-      width: 84px;
-      margin: 0 auto;
-      text-align: center;
+    .help-note {
+      background: rgba(20, 40, 32, 0.7);
+      border: 1px solid #305342;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #d4eee0;
+      line-height: 1.7;
     }
 
     @media print {
@@ -415,11 +551,13 @@
         background: #fff;
         color: #000;
       }
+
       .buttons,
       #lockWrapper,
       .no-print {
         display: none !important;
       }
+
       .card,
       .header {
         box-shadow: none;
@@ -427,19 +565,28 @@
         background: #fff;
         color: #000;
       }
+
       textarea,
       input {
         border: 1px solid #999;
         color: #000;
         background: #fff;
       }
+
       .title,
       .section-title {
         color: #000;
       }
+
+      .sticky-col,
+      thead th {
+        position: static !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
     }
 
-    @media (max-width: 1450px) {
+    @media (max-width: 1500px) {
       .summary {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -458,11 +605,19 @@
       .title { font-size: 28px; }
       th, td {
         font-size: 12px;
-        padding: 8px 6px;
+        padding: 10px 8px;
       }
       .summary-value,
       .big-stat {
         font-size: 22px;
+      }
+      .qty-input {
+        width: 100px;
+        min-width: 100px;
+        font-size: 17px;
+      }
+      .qty-control {
+        min-width: 160px;
       }
     }
   </style>
@@ -477,17 +632,19 @@
     <label for="unlockCode">パスコード</label>
     <input type="password" id="unlockCode" placeholder="4桁くらい推奨" />
     <div class="buttons">
-      <button class="btn-lock" onclick="unlockApp()">解除</button>
-      <button class="btn-reset" onclick="changePasscode()">パスコード変更</button>
+      <button class="main-btn btn-lock" onclick="unlockApp()">解除</button>
+      <button class="main-btn btn-reset" onclick="changePasscode()">パスコード変更</button>
     </div>
-    <div class="muted">このロックは簡易管理用です。ブラウザ保存なので、金庫よりは鍵付き工具箱寄りです。</div>
+    <div class="muted">このロックは簡易管理用です。ブラウザ保存なので、金庫よりは鍵付き工具箱くらいの防御力です。</div>
   </div>
 
   <div id="appWrapper" class="hidden">
     <div class="container">
       <div class="header">
-        <h1 class="title">なにわモーター 素材買取 プロ仕様</h1>
-        <div class="subtitle">買取、履歴、joint、集計、CSV、印刷まで回せる現場用コントロール盤</div>
+        <h1 class="title">なにわモーター 素材買取 完全版</h1>
+        <div class="subtitle">
+          買取、ボーナス、joint、履歴、ランキング、CSV、印刷まで回せる現場用コントロール盤
+        </div>
       </div>
 
       <div class="card">
@@ -517,10 +674,10 @@
             <textarea id="memo" placeholder="例: 金属くず多め / 急ぎ案件 / joint対象"></textarea>
           </div>
           <div>
-            <div class="muted" style="margin-top:28px;">
-              ボーナス対象、joint対象、ボーナス個数、joint個数は素材ごとに個別設定です。
-              <br>
-              例: 2000で30個、4000で60個のように倍数計算されます。
+            <div class="help-note" style="margin-top:28px;">
+              ボーナス対象、joint対象、ボーナス個数、joint個数は素材ごとに個別設定です。<br>
+              例: 2000で30個、4000で60個のように倍数計算されます。<br>
+              数量入力は ± ボタンでも増減できます。
             </div>
           </div>
         </div>
@@ -528,24 +685,26 @@
 
       <div class="card">
         <h2 class="section-title">素材計算</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>素材</th>
-              <th>数量</th>
-              <th>単価</th>
-              <th>状態</th>
-              <th>ボーナス対象</th>
-              <th>joint対象</th>
-              <th>ボーナス個数</th>
-              <th>joint個数</th>
-              <th>小計</th>
-              <th>ボーナス</th>
-              <th>joint</th>
-            </tr>
-          </thead>
-          <tbody id="materials-body"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="sticky-col">素材</th>
+                <th>数量</th>
+                <th>単価</th>
+                <th>状態</th>
+                <th>ボーナス対象</th>
+                <th>joint対象</th>
+                <th>ボーナス個数</th>
+                <th>joint個数</th>
+                <th>小計</th>
+                <th>ボーナス</th>
+                <th>joint</th>
+              </tr>
+            </thead>
+            <tbody id="materials-body"></tbody>
+          </table>
+        </div>
 
         <div class="summary">
           <div class="summary-box">
@@ -579,14 +738,14 @@
         </div>
 
         <div class="buttons">
-          <button class="btn-save" onclick="saveHistory()">この内容を履歴に保存</button>
-          <button class="btn-copy" id="copySummaryBtn" onclick="copySummary()">コピペ用明細をコピー</button>
-          <button class="btn-print" onclick="window.print()">印刷</button>
-          <button class="btn-copy" onclick="downloadCSV()">CSV出力</button>
-          <button class="btn-reset" onclick="resetInputs()">入力をリセット</button>
-          <button class="btn-delete" onclick="deleteAllHistory()">履歴を全削除</button>
-          <button class="btn-delete" onclick="deleteRankingData()">ランキングを全削除</button>
-          <button class="btn-lock no-print" onclick="lockApp()">ロック</button>
+          <button class="main-btn btn-save" onclick="saveHistory()">この内容を履歴に保存</button>
+          <button class="main-btn btn-copy" id="copySummaryBtn" onclick="copySummary()">コピペ用明細をコピー</button>
+          <button class="main-btn btn-print" onclick="window.print()">印刷</button>
+          <button class="main-btn btn-copy" onclick="downloadCSV()">CSV出力</button>
+          <button class="main-btn btn-reset" onclick="resetInputs()">入力をリセット</button>
+          <button class="main-btn btn-delete" onclick="deleteAllHistory()">履歴を全削除</button>
+          <button class="main-btn btn-delete" onclick="deleteRankingData()">ランキングを全削除</button>
+          <button class="main-btn btn-lock no-print" onclick="lockApp()">ロック</button>
         </div>
       </div>
 
@@ -662,11 +821,11 @@
       { key: "rubber", name: "ゴム", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 }
     ];
 
-    const HISTORY_KEY = "naniwa_motor_complete_history_v5";
-    const SETTINGS_KEY = "naniwa_motor_settings_v5";
-    const PASSCODE_KEY = "naniwa_motor_passcode_v1";
-    const RANKING_KEY = "naniwa_motor_ranking_v2";
-    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v2";
+    const HISTORY_KEY = "naniwa_motor_complete_history_v7";
+    const SETTINGS_KEY = "naniwa_motor_settings_v7";
+    const PASSCODE_KEY = "naniwa_motor_passcode_v2";
+    const RANKING_KEY = "naniwa_motor_ranking_v3";
+    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v3";
 
     function formatNumber(num) {
       return Number(num || 0).toLocaleString("ja-JP");
@@ -795,16 +954,35 @@
       alert("パスコードを変更しました。");
     }
 
+    function changeQty(key, diff) {
+      const input = document.getElementById(key);
+      if (!input) return;
+      const current = Number(input.value) || 0;
+      input.value = Math.max(0, current + diff);
+      calc();
+    }
+
     function renderTable() {
       const tbody = document.getElementById("materials-body");
       tbody.innerHTML = "";
 
       materials.forEach((material) => {
         const tr = document.createElement("tr");
+        tr.id = `${material.key}_row`;
         tr.innerHTML = `
-          <td>${material.name}</td>
-          <td><input type="number" min="0" value="0" id="${material.key}" oninput="calc()" /></td>
-          <td><input type="number" min="0" value="${material.price}" id="${material.key}_price" oninput="onSettingsChange()" /></td>
+          <td class="material-name sticky-col">${material.name}</td>
+          <td>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty('${material.key}', -100)">-100</button>
+              <button type="button" class="qty-btn" onclick="changeQty('${material.key}', -10)">-10</button>
+              <button type="button" class="qty-btn" onclick="changeQty('${material.key}', -1)">-</button>
+              <input type="number" min="0" value="0" id="${material.key}" class="qty-input" oninput="calc()" />
+              <button type="button" class="qty-btn" onclick="changeQty('${material.key}', 1)">+</button>
+              <button type="button" class="qty-btn" onclick="changeQty('${material.key}', 10)">+10</button>
+              <button type="button" class="qty-btn" onclick="changeQty('${material.key}', 100)">+100</button>
+            </div>
+          </td>
+          <td><input type="number" min="0" value="${material.price}" id="${material.key}_price" class="price-input" oninput="onSettingsChange()" /></td>
           <td>
             <label style="display:flex;align-items:center;justify-content:center;gap:8px;margin:0;">
               <input type="checkbox" id="${material.key}_stopped" ${material.stopped ? "checked" : ""} onchange="onSettingsChange()" />
@@ -815,9 +993,9 @@
           <td><div class="cell-check"><input type="checkbox" id="${material.key}_joint_enabled" ${material.jointEnabled ? "checked" : ""} onchange="onSettingsChange()" /></div></td>
           <td><input type="number" min="0" value="${material.bonusAmount}" id="${material.key}_bonus_amount" class="small-input" oninput="onSettingsChange()" /></td>
           <td><input type="number" min="0" value="${material.jointAmount}" id="${material.key}_joint_amount" class="small-input" oninput="onSettingsChange()" /></td>
-          <td id="${material.key}_subtotal">0</td>
-          <td id="${material.key}_bonus">0</td>
-          <td id="${material.key}_joint">0</td>
+          <td id="${material.key}_subtotal" class="result-cell subtotal-cell">0</td>
+          <td id="${material.key}_bonus" class="result-cell bonus-cell">0</td>
+          <td id="${material.key}_joint" class="result-cell joint-cell">0</td>
         `;
         tbody.appendChild(tr);
       });
@@ -840,6 +1018,7 @@
       const details = [];
 
       materials.forEach((material) => {
+        const row = document.getElementById(`${material.key}_row`);
         const qty = Number(document.getElementById(material.key).value) || 0;
         const unitPrice = Number(document.getElementById(`${material.key}_price`).value) || 0;
         const stopped = document.getElementById(`${material.key}_stopped`).checked;
@@ -876,6 +1055,9 @@
         document.getElementById(`${material.key}_subtotal`).innerText = formatNumber(itemSubtotal);
         document.getElementById(`${material.key}_bonus`).innerText = formatNumber(itemBonus);
         document.getElementById(`${material.key}_joint`).innerText = formatNumber(itemJoint);
+
+        row.classList.toggle("active-row", qty > 0 && !stopped);
+        row.classList.toggle("stopped-row", stopped);
 
         if (qty > 0) {
           details.push({
@@ -1022,6 +1204,22 @@
       localStorage.setItem(RANKING_KEY, JSON.stringify(data));
     }
 
+    function rebuildRankingDataFromHistory() {
+      const history = loadHistory();
+      const ranking = { materialTotals: {}, customerTotals: {} };
+
+      history.forEach((record) => {
+        const customer = record.customerName || "名無し";
+        ranking.customerTotals[customer] = (ranking.customerTotals[customer] || 0) + (Number(record.grandTotal) || 0);
+
+        (record.details || []).forEach((item) => {
+          ranking.materialTotals[item.name] = (ranking.materialTotals[item.name] || 0) + (Number(item.qty) || 0);
+        });
+      });
+
+      saveRankingData(ranking);
+    }
+
     function updateRankingDataFromRecord(record) {
       const ranking = loadRankingData();
       const customer = record.customerName || "名無し";
@@ -1149,6 +1347,7 @@
       const copiedIds = loadCopiedHistoryIds().filter(item => item !== id);
       saveCopiedHistoryIds(copiedIds);
 
+      rebuildRankingDataFromHistory();
       renderHistory();
     }
 
@@ -1165,7 +1364,7 @@
         history.forEach((record, index) => {
           historyGrandTotal += Number(record.grandTotal) || 0;
 
-          const detailText = record.details.map((item) => {
+          const detailText = (record.details || []).map((item) => {
             let t = `${item.name}: ${formatNumber(item.qty)}個 × ${formatNumber(item.unitPrice)}円 = ${formatNumber(item.subtotal)}円`;
             if (item.stopped) t += " / 買取停止";
             if (!item.stopped && item.bonus > 0) t += ` / ボーナス ${formatNumber(item.bonus)}個`;
@@ -1193,9 +1392,9 @@
             <div class="history-memo">ボーナス: ${formatNumber(record.bonusTotal)}個 / joint: ${formatNumber(record.jointTotal)}個 / joint判定: ${record.jointEligible ? "対象" : "対象外"}</div>
             ${record.memo ? `<div class="history-memo">メモ: ${record.memo}</div>` : ""}
             <div class="history-actions no-print">
-              <button class="btn-copy" onclick="copyHistoryItem(${record.id})">この履歴をコピー</button>
+              <button class="main-btn btn-copy" onclick="copyHistoryItem(${record.id})">この履歴をコピー</button>
               <span class="copied-badge ${copied ? "show" : ""}">コピー済み</span>
-              <button class="btn-delete" onclick="deleteHistoryItem(${record.id})">この履歴を削除</button>
+              <button class="main-btn btn-delete" onclick="deleteHistoryItem(${record.id})">この履歴を削除</button>
             </div>
           `;
           historyList.appendChild(div);
@@ -1214,8 +1413,9 @@
       const now = new Date();
 
       const parseRecordDate = (record) => {
-        const safe = record.datetime.replace(/\//g, "-");
-        return new Date(safe);
+        const safe = String(record.datetime || "").replace(/\//g, "-");
+        const parsed = new Date(safe);
+        return isNaN(parsed.getTime()) ? new Date() : parsed;
       };
 
       const todayHistory = history.filter(item => item.dateKey === todayKey);
@@ -1272,7 +1472,7 @@
       ];
 
       history.forEach(record => {
-        const details = record.details.map(item => {
+        const details = (record.details || []).map(item => {
           let t = `${item.name}:${item.qty}個×${item.unitPrice}円=${item.subtotal}円`;
           if (item.stopped) t += "(停止)";
           if (item.bonus > 0) t += `+ボーナス${item.bonus}個`;
@@ -1335,6 +1535,7 @@
       if (!ok) return;
       localStorage.removeItem(HISTORY_KEY);
       localStorage.removeItem(COPIED_HISTORY_KEY);
+      rebuildRankingDataFromHistory();
       renderHistory();
     }
 
