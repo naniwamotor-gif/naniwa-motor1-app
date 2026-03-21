@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>なにわモーター 素材買取管理 超完全版【全画面版】</title>
+  <title>なにわモーター 素材買取管理 超完全版【安定全画面版】</title>
   <style>
     * { box-sizing: border-box; }
 
@@ -30,10 +30,11 @@
     html, body {
       width: 100%;
       min-height: 100%;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
       font-family: "Yu Gothic", "Hiragino Sans", sans-serif;
       background:
         radial-gradient(circle at top, rgba(0, 180, 120, 0.14), transparent 30%),
@@ -43,10 +44,10 @@
     }
 
     .container {
-      width: 100vw;
-      max-width: 100vw;
+      width: 100%;
+      max-width: none;
       margin: 0;
-      padding: 6px 6px 90px;
+      padding: 8px 8px 90px;
     }
 
     .header {
@@ -77,7 +78,7 @@
     }
 
     .lock-screen {
-      width: min(540px, calc(100vw - 24px));
+      width: min(540px, calc(100% - 24px));
       margin: 60px auto;
       background: rgba(10, 20, 16, 0.95);
       border: 1px solid var(--line);
@@ -107,7 +108,7 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 10px;
+      padding: 12px;
       margin-bottom: 8px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.22);
     }
@@ -184,6 +185,7 @@
 
     .table-wrap {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       overflow-y: visible;
       border: 1px solid #294537;
@@ -193,8 +195,8 @@
     }
 
     table {
-      width: 100%;
-      min-width: 2200px;
+      width: max-content;
+      min-width: 2100px;
       border-collapse: collapse;
     }
 
@@ -211,7 +213,7 @@
 
     th, td {
       border: 1px solid #2f4e40;
-      padding: 10px 6px;
+      padding: 10px 8px;
       text-align: center;
       vertical-align: middle;
     }
@@ -684,6 +686,7 @@
       body {
         background: #fff;
         color: #000;
+        overflow-x: visible;
       }
 
       .buttons,
@@ -695,8 +698,6 @@
       }
 
       .container {
-        width: 100%;
-        max-width: 100%;
         padding: 0;
       }
 
@@ -756,8 +757,6 @@
       }
 
       .container {
-        width: 100%;
-        max-width: 100%;
         padding: 8px 8px 90px;
       }
 
@@ -780,8 +779,6 @@
 
     @media (max-width: 700px) {
       .container {
-        width: 100%;
-        max-width: 100%;
         padding: 6px 6px 88px;
       }
 
@@ -855,7 +852,7 @@
   <div id="appWrapper" class="hidden">
     <div class="container">
       <div class="header">
-        <h1 class="title">なにわモーター 素材買取 超完全版【全画面版】</h1>
+        <h1 class="title">なにわモーター 素材買取 超完全版【安定全画面版】</h1>
         <div class="subtitle">
           買取、ボーナス、joint、履歴、ランキング、CSV、印刷、明細専用ポップアップまで搭載した現場用コントロール盤
         </div>
