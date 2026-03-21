@@ -27,6 +27,11 @@
       --shadow: 0 12px 32px rgba(0,0,0,0.28);
     }
 
+    html, body {
+      width: 100%;
+      min-height: 100%;
+    }
+
     body {
       margin: 0;
       font-family: "Yu Gothic", "Hiragino Sans", sans-serif;
@@ -34,42 +39,45 @@
         radial-gradient(circle at top, rgba(0, 180, 120, 0.14), transparent 30%),
         linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
       color: var(--text);
+      overflow-x: hidden;
     }
 
     .container {
-      max-width: 1900px;
-      margin: 24px auto 90px;
-      padding: 16px;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 12px 16px 90px;
     }
 
     .header {
+      width: 100%;
       background: rgba(10, 20, 16, 0.94);
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 22px;
+      border-radius: 18px;
+      padding: 18px 22px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .title {
       margin: 0;
       text-align: center;
-      font-size: 38px;
+      font-size: 34px;
       color: var(--accent);
       letter-spacing: 1px;
     }
 
     .subtitle {
       text-align: center;
-      margin-top: 8px;
+      margin-top: 6px;
       color: #a9d8bd;
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.7;
     }
 
     .lock-screen {
-      max-width: 540px;
-      margin: 80px auto;
+      width: min(540px, calc(100vw - 24px));
+      margin: 60px auto;
       background: rgba(10, 20, 16, 0.95);
       border: 1px solid var(--line);
       border-radius: 20px;
@@ -94,43 +102,44 @@
     }
 
     .card {
+      width: 100%;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.22);
     }
 
     .section-title {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       color: var(--accent2);
-      font-size: 20px;
+      font-size: 19px;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 18px;
+      grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
+      gap: 14px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .summary {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 14px;
-      margin-top: 16px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
     }
 
     label {
@@ -149,7 +158,7 @@
       color: #effff7;
       border: 1px solid #315544;
       border-radius: 10px;
-      padding: 12px 12px;
+      padding: 11px 12px;
       outline: none;
       transition: 0.15s ease;
     }
@@ -174,14 +183,16 @@
     .table-wrap {
       width: 100%;
       overflow-x: auto;
+      overflow-y: visible;
       border: 1px solid #294537;
       border-radius: 16px;
       background: rgba(5, 10, 8, 0.25);
+      -webkit-overflow-scrolling: touch;
     }
 
     table {
       width: 100%;
-      min-width: 2050px;
+      min-width: 1850px;
       border-collapse: collapse;
     }
 
@@ -191,21 +202,21 @@
       z-index: 5;
       background: #0c1510;
       color: var(--accent2);
-      font-size: 14px;
+      font-size: 13px;
       white-space: nowrap;
       box-shadow: inset 0 -1px 0 #274638;
     }
 
     th, td {
       border: 1px solid #2f4e40;
-      padding: 14px 10px;
+      padding: 12px 8px;
       text-align: center;
       vertical-align: middle;
     }
 
     td {
       background: #101a15;
-      font-size: 14px;
+      font-size: 13px;
       transition: background 0.15s ease;
     }
 
@@ -238,7 +249,7 @@
     }
 
     .material-name {
-      min-width: 150px;
+      min-width: 160px;
       font-weight: bold;
       white-space: nowrap;
     }
@@ -275,7 +286,7 @@
       min-width: 120px;
       text-align: right;
       font-size: 18px;
-      padding: 14px 10px;
+      padding: 12px 10px;
       font-weight: bold;
     }
 
@@ -284,16 +295,16 @@
       min-width: 120px;
       text-align: right;
       font-size: 15px;
-      padding: 12px 10px;
+      padding: 11px 10px;
     }
 
     .small-input {
-      width: 100px;
-      min-width: 100px;
+      width: 96px;
+      min-width: 96px;
       margin: 0 auto;
       text-align: center;
       font-size: 15px;
-      padding: 11px 8px;
+      padding: 10px 8px;
       font-weight: bold;
     }
 
@@ -312,18 +323,18 @@
       background: var(--card2);
       border: 1px solid var(--line2);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
       text-align: center;
     }
 
     .summary-title {
-      font-size: 13px;
+      font-size: 12px;
       color: #a8d2b8;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .summary-value {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: bold;
       color: #ffffff;
       word-break: break-word;
@@ -338,7 +349,7 @@
       border: 1px solid var(--line2);
       border-radius: 14px;
       padding: 14px;
-      min-height: 120px;
+      min-height: 110px;
     }
 
     .mini-box-title {
@@ -364,7 +375,7 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     button.main-btn {
@@ -508,6 +519,7 @@
     }
 
     .help-note {
+      height: 100%;
       background: rgba(20, 40, 32, 0.7);
       border: 1px solid #305342;
       border-radius: 14px;
@@ -568,7 +580,7 @@
     }
 
     .summary-modal-card {
-      width: min(980px, 96vw);
+      width: min(1180px, 96vw);
       max-height: 92vh;
       overflow: hidden;
       background: linear-gradient(180deg, rgba(12,20,16,0.98), rgba(8,14,11,0.98));
@@ -671,6 +683,10 @@
         display: none !important;
       }
 
+      .container {
+        padding: 0;
+      }
+
       .card,
       .header {
         box-shadow: none;
@@ -699,53 +715,104 @@
       }
     }
 
-    @media (max-width: 1500px) {
+    @media (max-width: 1600px) {
       .summary {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 1100px) {
+    @media (max-width: 1200px) {
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .summary-modal-card {
+        width: min(1000px, 96vw);
+      }
+    }
+
+    @media (max-width: 900px) {
       .grid-2,
       .grid-3,
       .grid-4,
       .summary {
         grid-template-columns: 1fr;
       }
+
+      .container {
+        padding: 10px 12px 90px;
+      }
+
+      .title {
+        font-size: 28px;
+      }
+
+      .header {
+        padding: 16px;
+      }
+
+      .card {
+        padding: 12px;
+      }
+
+      table {
+        min-width: 1650px;
+      }
     }
 
     @media (max-width: 700px) {
-      .title { font-size: 28px; }
+      .container {
+        padding: 8px 8px 88px;
+      }
+
+      .title {
+        font-size: 24px;
+      }
+
+      .subtitle {
+        font-size: 12px;
+      }
+
       th, td {
         font-size: 12px;
         padding: 10px 8px;
       }
+
       .summary-value,
       .big-stat {
         font-size: 22px;
       }
+
       .qty-input {
-        width: 100px;
-        min-width: 100px;
+        width: 96px;
+        min-width: 96px;
         font-size: 17px;
       }
+
       .qty-control {
-        min-width: 150px;
+        min-width: 140px;
       }
+
       .summary-modal-card {
         width: 100%;
         max-height: 100vh;
         border-radius: 0;
       }
+
       .summary-modal-textarea {
         min-height: 55vh;
         height: 60vh;
         font-size: 14px;
       }
+
       .quick-panel {
         right: 12px;
         bottom: 12px;
       }
+
       .fab {
         padding: 12px 16px;
       }
