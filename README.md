@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>なにわモーター 素材買取管理 Ver.2026-03-22-FW3</title>
+  <title>なにわモーター 素材買取管理 Ver.2026-03-22-FW3.2</title>
   <style>
     * { box-sizing: border-box; }
 
@@ -788,7 +788,7 @@
           買取、ボーナス、joint、履歴、ランキング、CSV、印刷、明細常設まで搭載した現場用コントロール盤
         </div>
         <div class="version-wrap">
-          <div class="version-badge">現在の版: Ver.2026-03-22-FW3</div>
+          <div class="version-badge">現在の版: Ver.2026-03-22-FW3.2</div>
         </div>
       </div>
 
@@ -953,7 +953,7 @@
   </div>
 
   <script>
-    const APP_VERSION = "Ver.2026-03-22-FW3";
+    const APP_VERSION = "Ver.2026-03-22-FW3.2";
 
     const materials = [
       { key: "iron", name: "鉄", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 },
@@ -967,11 +967,11 @@
       { key: "rubber", name: "ゴム", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 }
     ];
 
-    const HISTORY_KEY = "naniwa_motor_complete_history_fw3";
-    const SETTINGS_KEY = "naniwa_motor_settings_fw3";
-    const PASSCODE_KEY = "naniwa_motor_passcode_fw3";
-    const RANKING_KEY = "naniwa_motor_ranking_fw3";
-    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_fw3";
+    const HISTORY_KEY = "naniwa_motor_complete_history_fw32";
+    const SETTINGS_KEY = "naniwa_motor_settings_fw32";
+    const PASSCODE_KEY = "naniwa_motor_passcode_fw32";
+    const RANKING_KEY = "naniwa_motor_ranking_fw32";
+    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_fw32";
 
     function formatNumber(num) {
       return Number(num || 0).toLocaleString("ja-JP");
@@ -1257,7 +1257,7 @@
 
     function buildHistoryCopyText(record) {
       const lines = [];
-      lines.push(`【なにわモーター 素材買取明細 / ${APP_VERSION}】`);
+      lines.push(`【なにわモーター 素材買取明細 / ${record.version || APP_VERSION}】`);
       if (record.staffName) lines.push(`担当: ${record.staffName}`);
       if (record.customerName) lines.push(`相手: ${record.customerName}`);
       lines.push("");
@@ -1292,27 +1292,6 @@
     function syncInlineSummary() {
       const area = document.getElementById("summaryInlineText");
       if (area) area.value = buildSummaryText();
-    }
-
-    async function copyInlineSummary() {
-      try {
-        await navigator.clipboard.writeText(buildSummaryText());
-        alert(`${APP_VERSION} の明細をコピーしました。`);
-      } catch (e) {
-        alert("コピーに失敗しました。");
-      }
-    }
-
-    function calc() {
-      const data = getCalcData();
-      document.getElementById("subtotal").innerText = formatNumber(data.subtotal);
-      document.getElementById("bonusTotal").innerText = formatNumber(data.bonusTotal);
-      document.getElementById("jointTotal").innerText = formatNumber(data.jointTotal);
-      document.getElementById("grandTotal").innerText = formatNumber(data.grandTotal);
-      document.getElementById("jointStatus").innerText = data.jointEligible ? "対象" : "対象外";
-      document.getElementById("stoppedCount").innerText = formatNumber(data.stoppedCount);
-      syncInlineSummary();
-      saveSettings();
     }
 
     function loadHistory() {
@@ -1388,8 +1367,25 @@
       }
     }
 
+    function markLatestHistoryCopied() {
+      const history = loadHistory();
+      if (!history || history.length === 0) return;
+      markHistoryCopied(history[0].id);
+    }
+
     function isHistoryCopied(id) {
       return loadCopiedHistoryIds().includes(id);
+    }
+
+    async function copyInlineSummary() {
+      try {
+        await navigator.clipboard.writeText(buildSummaryText());
+        markLatestHistoryCopied();
+        renderHistory();
+        alert(`${APP_VERSION} の明細をコピーしました。`);
+      } catch (e) {
+        alert("コピーに失敗しました。");
+      }
     }
 
     async function copyHistoryItem(id) {
@@ -1407,6 +1403,18 @@
       } catch (e) {
         alert("コピーに失敗しました。");
       }
+    }
+
+    function calc() {
+      const data = getCalcData();
+      document.getElementById("subtotal").innerText = formatNumber(data.subtotal);
+      document.getElementById("bonusTotal").innerText = formatNumber(data.bonusTotal);
+      document.getElementById("jointTotal").innerText = formatNumber(data.jointTotal);
+      document.getElementById("grandTotal").innerText = formatNumber(data.grandTotal);
+      document.getElementById("jointStatus").innerText = data.jointEligible ? "対象" : "対象外";
+      document.getElementById("stoppedCount").innerText = formatNumber(data.stoppedCount);
+      syncInlineSummary();
+      saveSettings();
     }
 
     function saveHistory() {
@@ -1611,7 +1619,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `naniwa_motor_history_fw3_${Date.now()}.csv`;
+      a.download = `naniwa_motor_history_fw32_${Date.now()}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
