@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>なにわモーター 素材買取管理 完全版</title>
+  <title>なにわモーター 素材買取管理 完全版 修正版</title>
   <style>
     * { box-sizing: border-box; }
 
@@ -181,7 +181,7 @@
 
     table {
       width: 100%;
-      min-width: 2250px;
+      min-width: 2050px;
       border-collapse: collapse;
     }
 
@@ -248,7 +248,7 @@
       justify-content: center;
       align-items: center;
       gap: 6px;
-      min-width: 180px;
+      min-width: 170px;
     }
 
     .qty-btn {
@@ -617,7 +617,7 @@
         font-size: 17px;
       }
       .qty-control {
-        min-width: 160px;
+        min-width: 150px;
       }
     }
   </style>
@@ -821,11 +821,11 @@
       { key: "rubber", name: "ゴム", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 }
     ];
 
-    const HISTORY_KEY = "naniwa_motor_complete_history_v7";
-    const SETTINGS_KEY = "naniwa_motor_settings_v7";
-    const PASSCODE_KEY = "naniwa_motor_passcode_v2";
-    const RANKING_KEY = "naniwa_motor_ranking_v3";
-    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v3";
+    const HISTORY_KEY = "naniwa_motor_complete_history_v8";
+    const SETTINGS_KEY = "naniwa_motor_settings_v8";
+    const PASSCODE_KEY = "naniwa_motor_passcode_v3";
+    const RANKING_KEY = "naniwa_motor_ranking_v4";
+    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v4";
 
     function formatNumber(num) {
       return Number(num || 0).toLocaleString("ja-JP");
@@ -973,13 +973,9 @@
           <td class="material-name sticky-col">${material.name}</td>
           <td>
             <div class="qty-control">
-              <button type="button" class="qty-btn" onclick="changeQty('${material.key}', -100)">-100</button>
-              <button type="button" class="qty-btn" onclick="changeQty('${material.key}', -10)">-10</button>
               <button type="button" class="qty-btn" onclick="changeQty('${material.key}', -1)">-</button>
               <input type="number" min="0" value="0" id="${material.key}" class="qty-input" oninput="calc()" />
               <button type="button" class="qty-btn" onclick="changeQty('${material.key}', 1)">+</button>
-              <button type="button" class="qty-btn" onclick="changeQty('${material.key}', 10)">+10</button>
-              <button type="button" class="qty-btn" onclick="changeQty('${material.key}', 100)">+100</button>
             </div>
           </td>
           <td><input type="number" min="0" value="${material.price}" id="${material.key}_price" class="price-input" oninput="onSettingsChange()" /></td>
@@ -1204,22 +1200,6 @@
       localStorage.setItem(RANKING_KEY, JSON.stringify(data));
     }
 
-    function rebuildRankingDataFromHistory() {
-      const history = loadHistory();
-      const ranking = { materialTotals: {}, customerTotals: {} };
-
-      history.forEach((record) => {
-        const customer = record.customerName || "名無し";
-        ranking.customerTotals[customer] = (ranking.customerTotals[customer] || 0) + (Number(record.grandTotal) || 0);
-
-        (record.details || []).forEach((item) => {
-          ranking.materialTotals[item.name] = (ranking.materialTotals[item.name] || 0) + (Number(item.qty) || 0);
-        });
-      });
-
-      saveRankingData(ranking);
-    }
-
     function updateRankingDataFromRecord(record) {
       const ranking = loadRankingData();
       const customer = record.customerName || "名無し";
@@ -1341,13 +1321,13 @@
     function deleteHistoryItem(id) {
       const ok = confirm("この履歴を削除します。よろしいですか？");
       if (!ok) return;
+
       const history = loadHistory().filter(item => item.id !== id);
       saveHistoryToStorage(history);
 
       const copiedIds = loadCopiedHistoryIds().filter(item => item !== id);
       saveCopiedHistoryIds(copiedIds);
 
-      rebuildRankingDataFromHistory();
       renderHistory();
     }
 
@@ -1535,7 +1515,6 @@
       if (!ok) return;
       localStorage.removeItem(HISTORY_KEY);
       localStorage.removeItem(COPIED_HISTORY_KEY);
-      rebuildRankingDataFromHistory();
       renderHistory();
     }
 
