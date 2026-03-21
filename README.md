@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>なにわモーター 素材買取管理 超完全版【PCワイド最終版】</title>
+  <title>なにわモーター 素材買取管理 超完全版【PCワイド常設明細版】</title>
   <style>
     * { box-sizing: border-box; }
 
@@ -45,9 +45,9 @@
 
     .container {
       width: 100%;
-      max-width: none;
+      max-width: 100vw;
       margin: 0;
-      padding: 8px 8px 90px;
+      padding: 8px 10px 40px;
     }
 
     .header {
@@ -138,13 +138,6 @@
       gap: 10px;
     }
 
-    .summary {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
     label {
       display: block;
       font-size: 13px;
@@ -183,6 +176,34 @@
       cursor: pointer;
     }
 
+    .help-note {
+      height: 100%;
+      background: rgba(20, 40, 32, 0.7);
+      border: 1px solid #305342;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #d4eee0;
+      line-height: 1.7;
+    }
+
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.25fr) minmax(360px, 0.95fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .calc-main,
+    .calc-side {
+      min-width: 0;
+    }
+
+    .calc-side {
+      position: sticky;
+      top: 8px;
+    }
+
     .table-wrap {
       width: 100%;
       max-width: 100%;
@@ -195,8 +216,8 @@
     }
 
     table {
-      width: max-content;
-      min-width: 2100px;
+      width: 100%;
+      min-width: 1500px;
       border-collapse: collapse;
     }
 
@@ -213,7 +234,7 @@
 
     th, td {
       border: 1px solid #2f4e40;
-      padding: 10px 8px;
+      padding: 8px 6px;
       text-align: center;
       vertical-align: middle;
     }
@@ -254,7 +275,7 @@
     }
 
     .material-name {
-      min-width: 170px;
+      min-width: 130px;
       font-weight: bold;
       white-space: nowrap;
     }
@@ -263,8 +284,8 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 6px;
-      min-width: 160px;
+      gap: 4px;
+      min-width: 130px;
     }
 
     .qty-btn {
@@ -287,35 +308,35 @@
     }
 
     .qty-input {
-      width: 126px;
-      min-width: 126px;
+      width: 92px;
+      min-width: 92px;
       text-align: right;
-      font-size: 18px;
-      padding: 11px 10px;
-      font-weight: bold;
-    }
-
-    .price-input {
-      width: 126px;
-      min-width: 126px;
-      text-align: right;
-      font-size: 15px;
-      padding: 10px 10px;
-    }
-
-    .small-input {
-      width: 100px;
-      min-width: 100px;
-      margin: 0 auto;
-      text-align: center;
-      font-size: 15px;
+      font-size: 17px;
       padding: 9px 8px;
       font-weight: bold;
     }
 
+    .price-input {
+      width: 98px;
+      min-width: 98px;
+      text-align: right;
+      font-size: 14px;
+      padding: 9px 8px;
+    }
+
+    .small-input {
+      width: 76px;
+      min-width: 76px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 14px;
+      padding: 8px 6px;
+      font-weight: bold;
+    }
+
     .result-cell {
-      min-width: 116px;
-      font-size: 15px;
+      min-width: 88px;
+      font-size: 14px;
       font-weight: bold;
       white-space: nowrap;
     }
@@ -323,6 +344,13 @@
     .subtotal-cell { color: #ffffff; }
     .bonus-cell { color: var(--yellow); }
     .joint-cell { color: #caa5ff; }
+
+    .summary-side {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
 
     .summary-box {
       background: var(--card2);
@@ -355,32 +383,17 @@
       color: var(--accent);
     }
 
-    .mini-box {
-      background: var(--card2);
-      border: 1px solid var(--line2);
+    .summary-inline-textarea {
+      width: 100%;
+      min-height: 320px;
+      background: #07100c;
+      color: #f4fff8;
+      border: 1px solid #355746;
       border-radius: 12px;
-      padding: 12px;
-      min-height: 104px;
-    }
-
-    .mini-box-title {
-      margin: 0 0 8px;
-      color: var(--accent2);
-      font-size: 15px;
-    }
-
-    .big-stat {
-      font-size: 23px;
-      font-weight: bold;
-      color: #ffffff;
-      line-height: 1.25;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 6px;
-      line-height: 1.6;
+      padding: 14px;
+      line-height: 1.7;
+      font-size: 14px;
+      resize: vertical;
     }
 
     .buttons {
@@ -411,6 +424,34 @@
     .btn-delete { background: var(--red); color: white; }
     .btn-print { background: var(--yellow); color: #111; }
     .btn-lock { background: var(--purple); color: white; }
+
+    .mini-box {
+      background: var(--card2);
+      border: 1px solid var(--line2);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 104px;
+    }
+
+    .mini-box-title {
+      margin: 0 0 8px;
+      color: var(--accent2);
+      font-size: 15px;
+    }
+
+    .big-stat {
+      font-size: 23px;
+      font-weight: bold;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
 
     .history-list {
       display: flex;
@@ -530,197 +571,18 @@
       align-items: center;
     }
 
-    .help-note {
-      height: 100%;
-      background: rgba(20, 40, 32, 0.7);
-      border: 1px solid #305342;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: #d4eee0;
-      line-height: 1.7;
-    }
-
-    .quick-panel {
-      position: fixed;
-      right: 14px;
-      bottom: 14px;
-      z-index: 1000;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .fab {
-      border: none;
-      border-radius: 999px;
-      padding: 13px 16px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 14px;
-      color: white;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.35);
-      transition: 0.15s ease;
-    }
-
-    .fab:hover {
-      transform: translateY(-1px) scale(1.02);
-      opacity: 0.96;
-    }
-
-    .fab-summary {
-      background: linear-gradient(135deg, #19a6ff, #0d74c7);
-    }
-
-    .fab-copy {
-      background: linear-gradient(135deg, #00c16a, #00884a);
-    }
-
-    .summary-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.74);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      z-index: 3000;
-      padding: 12px;
-    }
-
-    .summary-modal.show {
-      display: flex;
-    }
-
-    .summary-modal-card {
-      width: min(1400px, 98vw);
-      max-height: 94vh;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(12,20,16,0.98), rgba(8,14,11,0.98));
-      border: 1px solid #2f5442;
-      border-radius: 18px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .summary-modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 16px 10px;
-      border-bottom: 1px solid #274638;
-    }
-
-    .summary-modal-title {
-      margin: 0;
-      font-size: 24px;
-      color: var(--accent);
-      line-height: 1.25;
-    }
-
-    .summary-modal-sub {
-      color: #a9d8bd;
-      font-size: 13px;
-      margin-top: 4px;
-      line-height: 1.6;
-    }
-
-    .summary-modal-body {
-      padding: 14px 16px;
-      overflow: auto;
-      flex: 1;
-    }
-
-    .summary-modal-textarea {
-      width: 100%;
-      min-height: 460px;
-      height: 64vh;
-      background: #07100c;
-      color: #f4fff8;
-      border: 1px solid #355746;
-      border-radius: 12px;
-      padding: 16px;
-      line-height: 1.8;
-      font-size: 15px;
-      resize: vertical;
-    }
-
-    .summary-modal-footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 12px 16px 16px;
-      border-top: 1px solid #274638;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .copy-status-inline {
-      display: inline-flex;
-      align-items: center;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      background: rgba(0, 193, 106, 0.15);
-      color: #85ffc5;
-      border: 1px solid rgba(0, 193, 106, 0.45);
-      visibility: hidden;
-    }
-
-    .copy-status-inline.show {
-      visibility: visible;
-    }
-
-    .ghost-btn {
-      background: transparent;
-      border: 1px solid #355746;
-      color: #dff8eb;
-    }
-
-    /* ===== PCワイド強化 本命 ===== */
-    @media (min-width: 1400px) {
+    @media (min-width: 1600px) {
       .container {
-        padding-left: 4px;
-        padding-right: 4px;
+        padding-left: 8px;
+        padding-right: 8px;
       }
 
-      .header {
-        padding-left: 18px;
-        padding-right: 18px;
-      }
-
-      .card {
-        padding: 10px;
-      }
-
-      .grid-2 {
-        grid-template-columns: minmax(0, 1.7fr) minmax(320px, 0.9fr);
-      }
-
-      .grid-4 {
-        grid-template-columns: 1.2fr 1.2fr 0.8fr 0.8fr;
-      }
-
-      .summary {
-        grid-template-columns: repeat(7, minmax(0, 1fr));
+      .calc-layout {
+        grid-template-columns: minmax(0, 2.5fr) minmax(380px, 0.9fr);
       }
 
       table {
-        min-width: 2600px;
-      }
-
-      .table-wrap {
-        border-radius: 14px;
-      }
-
-      .summary-modal-card {
-        width: min(1500px, 98vw);
+        min-width: 1600px;
       }
     }
 
@@ -731,11 +593,8 @@
         overflow-x: visible;
       }
 
-      .buttons,
       #lockWrapper,
-      .no-print,
-      .quick-panel,
-      #summaryModal {
+      .no-print {
         display: none !important;
       }
 
@@ -770,24 +629,36 @@
         color: #000 !important;
         box-shadow: none !important;
       }
-    }
 
-    @media (max-width: 1700px) {
-      .summary {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+      .calc-layout,
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: block;
+      }
+
+      .calc-side {
+        position: static;
       }
     }
 
     @media (max-width: 1300px) {
       .grid-2,
       .grid-3,
-      .grid-4,
-      .summary {
+      .grid-4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .summary-modal-card {
-        width: min(1180px, 98vw);
+      .calc-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-side {
+        position: static;
+      }
+
+      .summary-side {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -795,12 +666,12 @@
       .grid-2,
       .grid-3,
       .grid-4,
-      .summary {
+      .summary-side {
         grid-template-columns: 1fr;
       }
 
       .container {
-        padding: 8px 8px 90px;
+        padding: 8px 8px 30px;
       }
 
       .title {
@@ -816,13 +687,17 @@
       }
 
       table {
-        min-width: 1750px;
+        min-width: 1450px;
+      }
+
+      .summary-inline-textarea {
+        min-height: 220px;
       }
     }
 
     @media (max-width: 700px) {
       .container {
-        padding: 6px 6px 88px;
+        padding: 6px 6px 24px;
       }
 
       .title {
@@ -852,27 +727,6 @@
       .qty-control {
         min-width: 140px;
       }
-
-      .summary-modal-card {
-        width: 100%;
-        max-height: 100vh;
-        border-radius: 0;
-      }
-
-      .summary-modal-textarea {
-        min-height: 55vh;
-        height: 60vh;
-        font-size: 14px;
-      }
-
-      .quick-panel {
-        right: 12px;
-        bottom: 12px;
-      }
-
-      .fab {
-        padding: 12px 16px;
-      }
     }
   </style>
 </head>
@@ -895,9 +749,9 @@
   <div id="appWrapper" class="hidden">
     <div class="container">
       <div class="header">
-        <h1 class="title">なにわモーター 素材買取 超完全版【PCワイド最終版】</h1>
+        <h1 class="title">なにわモーター 素材買取 超完全版【PCワイド常設明細版】</h1>
         <div class="subtitle">
-          買取、ボーナス、joint、履歴、ランキング、CSV、印刷、明細専用ポップアップまで搭載した現場用コントロール盤
+          買取、ボーナス、joint、履歴、ランキング、CSV、印刷、明細常設まで搭載した現場用コントロール盤
         </div>
       </div>
 
@@ -931,76 +785,87 @@
             <div class="help-note" style="margin-top:26px;">
               ボーナス対象、joint対象、ボーナス個数、joint個数は素材ごとに個別設定です。<br>
               例: 2000で30個、4000で60個のように倍数計算されます。<br>
-              右下の固定ボタンから、いつでもコピペ用明細を大きく開けます。
+              PCでは右側に明細を常設表示、スマホでは下に表示されます。
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2 class="section-title">素材計算</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th class="sticky-col">素材</th>
-                <th>数量</th>
-                <th>単価</th>
-                <th>状態</th>
-                <th>ボーナス対象</th>
-                <th>joint対象</th>
-                <th>ボーナス個数</th>
-                <th>joint個数</th>
-                <th>小計</th>
-                <th>ボーナス</th>
-                <th>joint</th>
-              </tr>
-            </thead>
-            <tbody id="materials-body"></tbody>
-          </table>
-        </div>
-
-        <div class="summary">
-          <div class="summary-box">
-            <div class="summary-title">今回の小計</div>
-            <div class="summary-value"><span id="subtotal">0</span> 円</div>
-          </div>
-          <div class="summary-box">
-            <div class="summary-title">今回のボーナス</div>
-            <div class="summary-value"><span id="bonusTotal">0</span> 個</div>
-          </div>
-          <div class="summary-box">
-            <div class="summary-title">今回のjoint</div>
-            <div class="summary-value"><span id="jointTotal">0</span> 個</div>
-          </div>
-          <div class="summary-box">
-            <div class="summary-title">今回の合計</div>
-            <div class="summary-value main"><span id="grandTotal">0</span> 円</div>
-          </div>
-          <div class="summary-box">
-            <div class="summary-title">履歴10件総合計</div>
-            <div class="summary-value"><span id="historyGrandTotal">0</span> 円</div>
-          </div>
-          <div class="summary-box">
-            <div class="summary-title">joint判定</div>
-            <div class="summary-value" id="jointStatus">対象外</div>
-          </div>
-          <div class="summary-box">
-            <div class="summary-title">停止素材数</div>
-            <div class="summary-value" id="stoppedCount">0</div>
+      <div class="calc-layout">
+        <div class="card calc-main">
+          <h2 class="section-title">素材計算</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="sticky-col">素材</th>
+                  <th>数量</th>
+                  <th>単価</th>
+                  <th>状態</th>
+                  <th>ボーナス対象</th>
+                  <th>joint対象</th>
+                  <th>ボーナス個数</th>
+                  <th>joint個数</th>
+                  <th>小計</th>
+                  <th>ボーナス</th>
+                  <th>joint</th>
+                </tr>
+              </thead>
+              <tbody id="materials-body"></tbody>
+            </table>
           </div>
         </div>
 
-        <div class="buttons">
-          <button class="main-btn btn-save" onclick="saveHistory()">この内容を履歴に保存</button>
-          <button class="main-btn btn-copy" onclick="openSummaryModal()">コピペ用明細を開く</button>
-          <button class="main-btn btn-print" onclick="window.print()">印刷</button>
-          <button class="main-btn btn-copy" onclick="downloadCSV()">CSV出力</button>
-          <button class="main-btn btn-reset" onclick="resetInputs()">入力をリセット</button>
-          <button class="main-btn btn-delete" onclick="deleteAllHistory()">履歴を全削除</button>
-          <button class="main-btn btn-delete" onclick="deleteRankingData()">ランキングを全削除</button>
-          <button class="main-btn btn-lock no-print" onclick="lockApp()">ロック</button>
-        </div>
+        <aside class="card calc-side">
+          <h2 class="section-title">明細 / 合計</h2>
+
+          <div class="summary-side">
+            <div class="summary-box">
+              <div class="summary-title">今回の小計</div>
+              <div class="summary-value"><span id="subtotal">0</span> 円</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-title">今回のボーナス</div>
+              <div class="summary-value"><span id="bonusTotal">0</span> 個</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-title">今回のjoint</div>
+              <div class="summary-value"><span id="jointTotal">0</span> 個</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-title">今回の合計</div>
+              <div class="summary-value main"><span id="grandTotal">0</span> 円</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-title">joint判定</div>
+              <div class="summary-value" id="jointStatus">対象外</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-title">停止素材数</div>
+              <div class="summary-value" id="stoppedCount">0</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-title">履歴10件総合計</div>
+              <div class="summary-value"><span id="historyGrandTotal">0</span> 円</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="summaryInlineText">コピペ用明細</label>
+            <textarea id="summaryInlineText" class="summary-inline-textarea" readonly></textarea>
+          </div>
+
+          <div class="buttons no-print">
+            <button class="main-btn btn-save" onclick="saveHistory()">この内容を履歴に保存</button>
+            <button class="main-btn btn-copy" onclick="copyInlineSummary()">明細をコピー</button>
+            <button class="main-btn btn-print" onclick="window.print()">印刷</button>
+            <button class="main-btn btn-copy" onclick="downloadCSV()">CSV出力</button>
+            <button class="main-btn btn-reset" onclick="resetInputs()">入力をリセット</button>
+            <button class="main-btn btn-delete" onclick="deleteAllHistory()">履歴を全削除</button>
+            <button class="main-btn btn-delete" onclick="deleteRankingData()">ランキングを全削除</button>
+            <button class="main-btn btn-lock" onclick="lockApp()">ロック</button>
+          </div>
+        </aside>
       </div>
 
       <div class="grid-2">
@@ -1051,36 +916,6 @@
         <div id="historyList" class="history-list"></div>
       </div>
     </div>
-
-    <div class="quick-panel no-print">
-      <button class="fab fab-summary" onclick="openSummaryModal()">明細を開く</button>
-      <button class="fab fab-copy" onclick="quickCopySummary()">明細を即コピー</button>
-    </div>
-  </div>
-
-  <div id="summaryModal" class="summary-modal no-print">
-    <div class="summary-modal-card">
-      <div class="summary-modal-header">
-        <div>
-          <h2 class="summary-modal-title">コピペ用明細</h2>
-          <div class="summary-modal-sub">ここだけを大きく表示。コピーに集中できる専用画面です。</div>
-        </div>
-        <button class="main-btn ghost-btn" onclick="closeSummaryModal()">閉じる</button>
-      </div>
-
-      <div class="summary-modal-body">
-        <textarea id="summaryModalText" class="summary-modal-textarea"></textarea>
-      </div>
-
-      <div class="summary-modal-footer">
-        <div class="copy-status-inline" id="modalCopyStatus">コピー済みです。</div>
-        <div class="modal-actions">
-          <button class="main-btn btn-copy" onclick="copySummaryFromModal()">この内容をコピー</button>
-          <button class="main-btn btn-reset" onclick="syncSummaryModal()">最新内容に更新</button>
-          <button class="main-btn btn-lock" onclick="closeSummaryModal()">閉じる</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <script>
@@ -1096,11 +931,11 @@
       { key: "rubber", name: "ゴム", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 }
     ];
 
-    const HISTORY_KEY = "naniwa_motor_complete_history_v9";
-    const SETTINGS_KEY = "naniwa_motor_settings_v9";
-    const PASSCODE_KEY = "naniwa_motor_passcode_v4";
-    const RANKING_KEY = "naniwa_motor_ranking_v5";
-    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v5";
+    const HISTORY_KEY = "naniwa_motor_complete_history_v10";
+    const SETTINGS_KEY = "naniwa_motor_settings_v10";
+    const PASSCODE_KEY = "naniwa_motor_passcode_v5";
+    const RANKING_KEY = "naniwa_motor_ranking_v6";
+    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v6";
 
     function formatNumber(num) {
       return Number(num || 0).toLocaleString("ja-JP");
@@ -1200,7 +1035,6 @@
     }
 
     function lockApp() {
-      closeSummaryModal();
       document.getElementById("appWrapper").classList.add("hidden");
       document.getElementById("lockWrapper").classList.remove("hidden");
       document.getElementById("unlockCode").value = "";
@@ -1419,6 +1253,22 @@
       return lines.join("\n");
     }
 
+    function syncInlineSummary() {
+      const area = document.getElementById("summaryInlineText");
+      if (area) {
+        area.value = buildSummaryText();
+      }
+    }
+
+    async function copyInlineSummary() {
+      try {
+        await navigator.clipboard.writeText(buildSummaryText());
+        alert("明細をコピーしました。");
+      } catch (e) {
+        alert("コピーに失敗しました。");
+      }
+    }
+
     function calc() {
       const data = getCalcData();
       document.getElementById("subtotal").innerText = formatNumber(data.subtotal);
@@ -1427,7 +1277,7 @@
       document.getElementById("grandTotal").innerText = formatNumber(data.grandTotal);
       document.getElementById("jointStatus").innerText = data.jointEligible ? "対象" : "対象外";
       document.getElementById("stoppedCount").innerText = formatNumber(data.stoppedCount);
-      syncSummaryModal();
+      syncInlineSummary();
       saveSettings();
     }
 
@@ -1506,46 +1356,6 @@
 
     function isHistoryCopied(id) {
       return loadCopiedHistoryIds().includes(id);
-    }
-
-    function hideModalCopyStatus() {
-      document.getElementById("modalCopyStatus").classList.remove("show");
-    }
-
-    function openSummaryModal() {
-      syncSummaryModal();
-      hideModalCopyStatus();
-      document.getElementById("summaryModal").classList.add("show");
-    }
-
-    function closeSummaryModal() {
-      document.getElementById("summaryModal").classList.remove("show");
-    }
-
-    function syncSummaryModal() {
-      const text = buildSummaryText();
-      const modalText = document.getElementById("summaryModalText");
-      if (modalText) modalText.value = text;
-    }
-
-    async function copySummaryFromModal() {
-      const text = document.getElementById("summaryModalText").value;
-      try {
-        await navigator.clipboard.writeText(text);
-        document.getElementById("modalCopyStatus").classList.add("show");
-      } catch (e) {
-        alert("コピーに失敗しました。");
-      }
-    }
-
-    async function quickCopySummary() {
-      const text = buildSummaryText();
-      try {
-        await navigator.clipboard.writeText(text);
-        alert("明細をコピーしました。");
-      } catch (e) {
-        alert("コピーに失敗しました。");
-      }
     }
 
     async function copyHistoryItem(id) {
@@ -1790,7 +1600,6 @@
       });
 
       calc();
-      hideModalCopyStatus();
     }
 
     function deleteAllHistory() {
@@ -1815,14 +1624,6 @@
     document.getElementById("memo").addEventListener("input", calc);
     document.getElementById("bonusThreshold").addEventListener("input", calc);
     document.getElementById("jointThreshold").addEventListener("input", calc);
-
-    document.getElementById("summaryModal").addEventListener("click", (e) => {
-      if (e.target.id === "summaryModal") closeSummaryModal();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeSummaryModal();
-    });
   </script>
 </body>
 </html>
