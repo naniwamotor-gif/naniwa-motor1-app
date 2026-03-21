@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>なにわモーター 素材買取管理 超完全版【PCワイド常設明細版】</title>
+  <title>なにわモーター 素材買取管理 超完全版【フルワイド実務版】</title>
   <style>
     * { box-sizing: border-box; }
 
@@ -45,9 +45,9 @@
 
     .container {
       width: 100%;
-      max-width: 100vw;
+      max-width: none;
       margin: 0;
-      padding: 8px 10px 40px;
+      padding: 6px 6px 28px;
     }
 
     .header {
@@ -57,13 +57,13 @@
       border-radius: 14px;
       padding: 14px 16px;
       box-shadow: var(--shadow);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .title {
       margin: 0;
       text-align: center;
-      font-size: 32px;
+      font-size: 30px;
       color: var(--accent);
       letter-spacing: 1px;
       line-height: 1.25;
@@ -108,8 +108,8 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 8px;
+      padding: 10px;
+      margin-bottom: 6px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.22);
     }
 
@@ -122,20 +122,27 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
-      gap: 10px;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.9fr);
+      gap: 8px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
     }
 
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
     }
 
     label {
@@ -171,7 +178,7 @@
     }
 
     input[type="checkbox"] {
-      transform: scale(1.08);
+      transform: scale(1.05);
       margin: 0;
       cursor: pointer;
     }
@@ -187,23 +194,6 @@
       line-height: 1.7;
     }
 
-    .calc-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 2.25fr) minmax(360px, 0.95fr);
-      gap: 10px;
-      align-items: start;
-    }
-
-    .calc-main,
-    .calc-side {
-      min-width: 0;
-    }
-
-    .calc-side {
-      position: sticky;
-      top: 8px;
-    }
-
     .table-wrap {
       width: 100%;
       max-width: 100%;
@@ -217,7 +207,7 @@
 
     table {
       width: 100%;
-      min-width: 1500px;
+      min-width: 1320px;
       border-collapse: collapse;
     }
 
@@ -275,7 +265,7 @@
     }
 
     .material-name {
-      min-width: 130px;
+      min-width: 150px;
       font-weight: bold;
       white-space: nowrap;
     }
@@ -285,7 +275,7 @@
       justify-content: center;
       align-items: center;
       gap: 4px;
-      min-width: 130px;
+      min-width: 140px;
     }
 
     .qty-btn {
@@ -308,8 +298,8 @@
     }
 
     .qty-input {
-      width: 92px;
-      min-width: 92px;
+      width: 96px;
+      min-width: 96px;
       text-align: right;
       font-size: 17px;
       padding: 9px 8px;
@@ -317,16 +307,16 @@
     }
 
     .price-input {
-      width: 98px;
-      min-width: 98px;
+      width: 104px;
+      min-width: 104px;
       text-align: right;
       font-size: 14px;
       padding: 9px 8px;
     }
 
     .small-input {
-      width: 76px;
-      min-width: 76px;
+      width: 82px;
+      min-width: 82px;
       margin: 0 auto;
       text-align: center;
       font-size: 14px;
@@ -335,7 +325,7 @@
     }
 
     .result-cell {
-      min-width: 88px;
+      min-width: 92px;
       font-size: 14px;
       font-weight: bold;
       white-space: nowrap;
@@ -345,20 +335,13 @@
     .bonus-cell { color: var(--yellow); }
     .joint-cell { color: #caa5ff; }
 
-    .summary-side {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
     .summary-box {
       background: var(--card2);
       border: 1px solid var(--line2);
       border-radius: 12px;
       padding: 10px;
       text-align: center;
-      min-height: 84px;
+      min-height: 82px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -383,9 +366,17 @@
       color: var(--accent);
     }
 
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 8px;
+      align-items: start;
+      margin-top: 10px;
+    }
+
     .summary-inline-textarea {
       width: 100%;
-      min-height: 320px;
+      min-height: 220px;
       background: #07100c;
       color: #f4fff8;
       border: 1px solid #355746;
@@ -400,7 +391,13 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 12px;
+      margin-top: 10px;
+    }
+
+    .side-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     button.main-btn {
@@ -411,6 +408,7 @@
       font-size: 14px;
       font-weight: bold;
       transition: 0.15s ease;
+      width: 100%;
     }
 
     button.main-btn:hover {
@@ -571,18 +569,28 @@
       align-items: center;
     }
 
-    @media (min-width: 1600px) {
+    @media (min-width: 1400px) {
       .container {
-        padding-left: 8px;
-        padding-right: 8px;
+        padding-left: 4px;
+        padding-right: 4px;
       }
 
-      .calc-layout {
-        grid-template-columns: minmax(0, 2.5fr) minmax(380px, 0.9fr);
+      .card, .header {
+        border-radius: 12px;
       }
 
       table {
-        min-width: 1600px;
+        min-width: 1380px;
+      }
+    }
+
+    @media (min-width: 1700px) {
+      .summary-grid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+
+      table {
+        min-width: 1450px;
       }
     }
 
@@ -630,35 +638,34 @@
         box-shadow: none !important;
       }
 
-      .calc-layout,
       .grid-2,
       .grid-3,
-      .grid-4 {
+      .grid-4,
+      .summary-grid,
+      .detail-layout {
         display: block;
-      }
-
-      .calc-side {
-        position: static;
       }
     }
 
-    @media (max-width: 1300px) {
+    @media (max-width: 1400px) {
+      .summary-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1100px) {
       .grid-2,
       .grid-3,
-      .grid-4 {
+      .grid-4,
+      .summary-grid,
+      .detail-layout {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .calc-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .calc-side {
-        position: static;
-      }
-
-      .summary-side {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+      .side-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
       }
     }
 
@@ -666,16 +673,17 @@
       .grid-2,
       .grid-3,
       .grid-4,
-      .summary-side {
+      .summary-grid,
+      .detail-layout {
         grid-template-columns: 1fr;
       }
 
       .container {
-        padding: 8px 8px 30px;
+        padding: 8px 8px 24px;
       }
 
       .title {
-        font-size: 26px;
+        font-size: 24px;
       }
 
       .header {
@@ -687,21 +695,27 @@
       }
 
       table {
-        min-width: 1450px;
+        min-width: 1280px;
       }
 
       .summary-inline-textarea {
-        min-height: 220px;
+        min-height: 200px;
+      }
+
+      .side-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
       }
     }
 
     @media (max-width: 700px) {
       .container {
-        padding: 6px 6px 24px;
+        padding: 6px 6px 20px;
       }
 
       .title {
-        font-size: 24px;
+        font-size: 22px;
       }
 
       .subtitle {
@@ -710,22 +724,26 @@
 
       th, td {
         font-size: 12px;
-        padding: 10px 8px;
+        padding: 9px 7px;
       }
 
       .summary-value,
       .big-stat {
-        font-size: 22px;
+        font-size: 21px;
       }
 
       .qty-input {
-        width: 96px;
-        min-width: 96px;
-        font-size: 17px;
+        width: 92px;
+        min-width: 92px;
+        font-size: 16px;
       }
 
       .qty-control {
-        min-width: 140px;
+        min-width: 138px;
+      }
+
+      .side-buttons {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -749,7 +767,7 @@
   <div id="appWrapper" class="hidden">
     <div class="container">
       <div class="header">
-        <h1 class="title">なにわモーター 素材買取 超完全版【PCワイド常設明細版】</h1>
+        <h1 class="title">なにわモーター 素材買取 超完全版【フルワイド実務版】</h1>
         <div class="subtitle">
           買取、ボーナス、joint、履歴、ランキング、CSV、印刷、明細常設まで搭載した現場用コントロール盤
         </div>
@@ -776,86 +794,83 @@
           </div>
         </div>
 
-        <div class="grid-2" style="margin-top:12px;">
+        <div class="grid-2" style="margin-top:10px;">
           <div>
             <label for="memo">メモ</label>
             <textarea id="memo" placeholder="例: 金属くず多め / 急ぎ案件 / joint対象"></textarea>
           </div>
           <div>
             <div class="help-note" style="margin-top:26px;">
+              画面を左右に割らず、素材表を広く使う実務版です。<br>
               ボーナス対象、joint対象、ボーナス個数、joint個数は素材ごとに個別設定です。<br>
-              例: 2000で30個、4000で60個のように倍数計算されます。<br>
-              PCでは右側に明細を常設表示、スマホでは下に表示されます。
+              例: 2000で30個、4000で60個のように倍数計算されます。
             </div>
           </div>
         </div>
       </div>
 
-      <div class="calc-layout">
-        <div class="card calc-main">
-          <h2 class="section-title">素材計算</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th class="sticky-col">素材</th>
-                  <th>数量</th>
-                  <th>単価</th>
-                  <th>状態</th>
-                  <th>ボーナス対象</th>
-                  <th>joint対象</th>
-                  <th>ボーナス個数</th>
-                  <th>joint個数</th>
-                  <th>小計</th>
-                  <th>ボーナス</th>
-                  <th>joint</th>
-                </tr>
-              </thead>
-              <tbody id="materials-body"></tbody>
-            </table>
+      <div class="card">
+        <h2 class="section-title">素材計算</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="sticky-col">素材</th>
+                <th>数量</th>
+                <th>単価</th>
+                <th>状態</th>
+                <th>ボーナス対象</th>
+                <th>joint対象</th>
+                <th>ボーナス個数</th>
+                <th>joint個数</th>
+                <th>小計</th>
+                <th>ボーナス</th>
+                <th>joint</th>
+              </tr>
+            </thead>
+            <tbody id="materials-body"></tbody>
+          </table>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="summary-title">今回の小計</div>
+            <div class="summary-value"><span id="subtotal">0</span> 円</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-title">今回のボーナス</div>
+            <div class="summary-value"><span id="bonusTotal">0</span> 個</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-title">今回のjoint</div>
+            <div class="summary-value"><span id="jointTotal">0</span> 個</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-title">今回の合計</div>
+            <div class="summary-value main"><span id="grandTotal">0</span> 円</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-title">履歴10件総合計</div>
+            <div class="summary-value"><span id="historyGrandTotal">0</span> 円</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-title">joint判定</div>
+            <div class="summary-value" id="jointStatus">対象外</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-title">停止素材数</div>
+            <div class="summary-value" id="stoppedCount">0</div>
           </div>
         </div>
 
-        <aside class="card calc-side">
-          <h2 class="section-title">明細 / 合計</h2>
-
-          <div class="summary-side">
-            <div class="summary-box">
-              <div class="summary-title">今回の小計</div>
-              <div class="summary-value"><span id="subtotal">0</span> 円</div>
-            </div>
-            <div class="summary-box">
-              <div class="summary-title">今回のボーナス</div>
-              <div class="summary-value"><span id="bonusTotal">0</span> 個</div>
-            </div>
-            <div class="summary-box">
-              <div class="summary-title">今回のjoint</div>
-              <div class="summary-value"><span id="jointTotal">0</span> 個</div>
-            </div>
-            <div class="summary-box">
-              <div class="summary-title">今回の合計</div>
-              <div class="summary-value main"><span id="grandTotal">0</span> 円</div>
-            </div>
-            <div class="summary-box">
-              <div class="summary-title">joint判定</div>
-              <div class="summary-value" id="jointStatus">対象外</div>
-            </div>
-            <div class="summary-box">
-              <div class="summary-title">停止素材数</div>
-              <div class="summary-value" id="stoppedCount">0</div>
-            </div>
-            <div class="summary-box">
-              <div class="summary-title">履歴10件総合計</div>
-              <div class="summary-value"><span id="historyGrandTotal">0</span> 円</div>
-            </div>
-          </div>
-
+        <div class="detail-layout">
           <div>
             <label for="summaryInlineText">コピペ用明細</label>
             <textarea id="summaryInlineText" class="summary-inline-textarea" readonly></textarea>
           </div>
 
-          <div class="buttons no-print">
+          <div class="side-buttons no-print">
             <button class="main-btn btn-save" onclick="saveHistory()">この内容を履歴に保存</button>
             <button class="main-btn btn-copy" onclick="copyInlineSummary()">明細をコピー</button>
             <button class="main-btn btn-print" onclick="window.print()">印刷</button>
@@ -865,7 +880,7 @@
             <button class="main-btn btn-delete" onclick="deleteRankingData()">ランキングを全削除</button>
             <button class="main-btn btn-lock" onclick="lockApp()">ロック</button>
           </div>
-        </aside>
+        </div>
       </div>
 
       <div class="grid-2">
@@ -931,11 +946,11 @@
       { key: "rubber", name: "ゴム", price: 2000, stopped: false, bonusEnabled: true, jointEnabled: false, bonusAmount: 30, jointAmount: 30 }
     ];
 
-    const HISTORY_KEY = "naniwa_motor_complete_history_v10";
-    const SETTINGS_KEY = "naniwa_motor_settings_v10";
-    const PASSCODE_KEY = "naniwa_motor_passcode_v5";
-    const RANKING_KEY = "naniwa_motor_ranking_v6";
-    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v6";
+    const HISTORY_KEY = "naniwa_motor_complete_history_v11";
+    const SETTINGS_KEY = "naniwa_motor_settings_v11";
+    const PASSCODE_KEY = "naniwa_motor_passcode_v6";
+    const RANKING_KEY = "naniwa_motor_ranking_v7";
+    const COPIED_HISTORY_KEY = "naniwa_motor_copied_history_v7";
 
     function formatNumber(num) {
       return Number(num || 0).toLocaleString("ja-JP");
@@ -1255,9 +1270,7 @@
 
     function syncInlineSummary() {
       const area = document.getElementById("summaryInlineText");
-      if (area) {
-        area.value = buildSummaryText();
-      }
+      if (area) area.value = buildSummaryText();
     }
 
     async function copyInlineSummary() {
@@ -1465,9 +1478,9 @@
             <div class="history-memo">ボーナス: ${formatNumber(record.bonusTotal)}個 / joint: ${formatNumber(record.jointTotal)}個 / joint判定: ${record.jointEligible ? "対象" : "対象外"}</div>
             ${record.memo ? `<div class="history-memo">メモ: ${record.memo}</div>` : ""}
             <div class="history-actions no-print">
-              <button class="main-btn btn-copy" onclick="copyHistoryItem(${record.id})">この履歴をコピー</button>
+              <button class="main-btn btn-copy" style="width:auto;" onclick="copyHistoryItem(${record.id})">この履歴をコピー</button>
               <span class="copied-badge ${copied ? "show" : ""}">コピー済み</span>
-              <button class="main-btn btn-delete" onclick="deleteHistoryItem(${record.id})">この履歴を削除</button>
+              <button class="main-btn btn-delete" style="width:auto;" onclick="deleteHistoryItem(${record.id})">この履歴を削除</button>
             </div>
           `;
           historyList.appendChild(div);
